@@ -1,0 +1,11 @@
+{
+  "name": "Christmas Wonderland",
+  "short_name": "Wonderland",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#14233B",
+  "theme_color": "#14233B",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

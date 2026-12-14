@@ -1,0 +1,6 @@
+# Keep line endings consistent for everyone who clones the repo
+* text=auto eol=lf
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
