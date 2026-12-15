@@ -2,20 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- PLACEHOLDER: adjust the title and description to your booth and city -->
-  <title>Christmas Wonderland | A Magical Christmas Market Booth</title>
-  <meta name="description" content="Step into Christmas Wonderland: hot cocoa, gingerbread, handmade ornaments, Santa's corner and a free Christmas photo booth. Where every moment feels like Christmas.">
-  <meta name="theme-color" content="#14233B">
-  <meta name="color-scheme" content="dark light">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- PLACEHOLDER: adjust the title and description to your booth -->
+  <title>Christmas Wonderland Booth | Free Christmas Photo Booth</title>
+  <meta name="description" content="Take a Christmas photo strip with your phone camera. Pick a frame, strike a pose and download it. Your photos never leave your device.">
+  <meta name="theme-color" content="#F4F2EE">
+  <meta name="color-scheme" content="light">
 
   <!-- PLACEHOLDER: set your real domain, then uncomment -->
   <!-- <link rel="canonical" href="https://www.example.com/"> -->
 
-  <!-- Social sharing previews -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Christmas Wonderland">
-  <meta property="og:description" content="Where every moment feels like Christmas. Treats, gifts, Santa's corner and a free Christmas photo booth.">
+  <meta property="og:title" content="Christmas Wonderland Booth">
+  <meta property="og:description" content="Pick a Christmas frame, snap two photos and take your strip home.">
   <meta name="twitter:card" content="summary_large_image">
   <!-- PLACEHOLDER: add a 1200x630 image at assets/og-image.jpg and your domain, then uncomment -->
   <!-- <meta property="og:image" content="https://www.example.com/assets/og-image.jpg"> -->
@@ -26,727 +25,166 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 
-  <script>
-    // Runs before first paint: enables JS-only styles and skips the loader on repeat visits.
-    (function () {
-      var d = document.documentElement;
-      d.classList.add('js');
-      try { if (sessionStorage.getItem('cw-visited')) d.classList.add('no-loader'); } catch (e) {}
-    })();
-  </script>
-
-  <!-- PLACEHOLDER: fill in your real details (keep in sync with the Visit section) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    "name": "Christmas Wonderland Booth",
-    "description": "A Christmas market booth with holiday treats, handmade gifts, Santa's corner and a free photo booth.",
-    "startDate": "2026-11-28",
-    "endDate": "2026-12-31",
-    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-    "eventStatus": "https://schema.org/EventScheduled",
-    "location": {
-      "@type": "Place",
-      "name": "Your Christmas Market",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Stall 12, Market Square",
-        "addressLocality": "Your City",
-        "addressCountry": "XX"
-      }
-    },
-    "organizer": { "@type": "Organization", "name": "Christmas Wonderland" },
-    "isAccessibleForFree": true
-  }
-  </script>
-
   <script src="js/snow.js" defer></script>
-  <script src="js/sound.js" defer></script>
-  <script src="js/main.js" defer></script>
-  <script src="js/photobooth.js" defer></script>
+  <script src="js/booth.js" defer></script>
 </head>
 <body>
-  <!-- Icon sprite -->
-  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9l7.1-.6z"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
-    <symbol id="i-music" viewBox="0 0 24 24"><path fill="currentColor" d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5.5l12-2.5v12a2.5 2.5 0 1 1-2-2.45V7.1L9 8.8z"/></symbol>
-    <symbol id="i-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol>
-    <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></symbol>
-    <symbol id="i-mug" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M24 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M40 6c-3 4 3 6 0 10"/><path fill="currentColor" d="M12 22h38v22a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12z"/><path fill="none" stroke="currentColor" stroke-width="5" d="M50 28h3a7 7 0 0 1 0 14h-3"/></symbol>
-    <symbol id="i-gingerbread" viewBox="0 0 64 64"><path fill="currentColor" d="M32 4a9 9 0 0 1 6.3 15.4c4 .8 10 2.4 14 4.2a5 5 0 0 1-3 9.5L42 31v9l8 13a5 5 0 0 1-8.6 5.2L32 47l-9.4 11.2A5 5 0 0 1 14 53l8-13v-9l-7.3 2.1a5 5 0 0 1-3-9.5c4-1.8 10-3.4 14-4.2A9 9 0 0 1 32 4z"/><circle cx="29" cy="12" r="1.6" fill="#FFFDF5"/><circle cx="35" cy="12" r="1.6" fill="#FFFDF5"/><circle cx="32" cy="29" r="2" fill="#FFFDF5"/><circle cx="32" cy="37" r="2" fill="#FFFDF5"/></symbol>
-    <symbol id="i-chestnut" viewBox="0 0 64 64"><path fill="currentColor" d="M10 18h44L36 60h-8z"/><circle cx="22" cy="14" r="7" fill="currentColor" opacity=".75"/><circle cx="33" cy="10" r="8" fill="currentColor" opacity=".9"/><circle cx="43" cy="15" r="6.5" fill="currentColor" opacity=".75"/><path stroke="#FFFDF5" stroke-width="2.5" d="M16 26h32M20 34h24"/></symbol>
-    <symbol id="i-ornament" viewBox="0 0 64 64"><rect x="26" y="6" width="12" height="9" rx="2" fill="currentColor"/><circle cx="32" cy="38" r="22" fill="currentColor"/><path fill="none" stroke="#FFFDF5" stroke-width="2.5" d="M11 34c7 5 35 5 42 0M12 44c7 5 33 5 40 0"/><circle cx="24" cy="28" r="3.5" fill="#FFFDF5" opacity=".7"/></symbol>
-    <symbol id="i-gift" viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="32" rx="3" fill="currentColor"/><rect x="4" y="18" width="56" height="11" rx="3" fill="currentColor"/><path fill="#FFFDF5" d="M29 18h6v40h-6z"/><path fill="none" stroke="currentColor" stroke-width="4" d="M32 18c-6-12-20-10-16-2 2 3 10 2 16 2zM32 18c6-12 20-10 16-2-2 3-10 2-16 2z"/></symbol>
-    <symbol id="i-candycane" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" d="M24 58V22a12 12 0 0 1 24 0v4"/><path fill="none" stroke="#FFFDF5" stroke-width="4" stroke-dasharray="4 7" d="M24 58V22a12 12 0 0 1 24 0v4"/></symbol>
-    <symbol id="i-camera" viewBox="0 0 64 64"><path fill="currentColor" d="M22 12h20l4 7h10a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V23a4 4 0 0 1 4-4h10z"/><circle cx="32" cy="36" r="12" fill="#FFFDF5"/><circle cx="32" cy="36" r="7" fill="currentColor"/></symbol>
-    <symbol id="i-santa" viewBox="0 0 64 64"><path fill="currentColor" d="M8 46C10 24 24 8 40 10c8 1 12 8 14 16l-8 2c-2-6-5-9-9-8-8 2-14 14-15 26z"/><circle cx="50" cy="32" r="7" fill="#FFFDF5"/><rect x="4" y="44" width="48" height="12" rx="6" fill="#FFFDF5"/></symbol>
-    <symbol id="i-game" viewBox="0 0 64 64"><circle cx="32" cy="34" r="22" fill="currentColor"/><path fill="none" stroke="#FFFDF5" stroke-width="3" stroke-linecap="round" d="M32 18v32M18 26l28 16M46 26L18 42"/><path fill="none" stroke="#FFFDF5" stroke-width="3" stroke-linecap="round" d="M28 20l4 4 4-4M28 48l4-4 4 4"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" d="M12 7v5l3.5 2"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.5l3 .3 1.5 4.2-2 1.7a12 12 0 0 0 6.2 6.2l1.7-2 4.2 1.5.3 3c0 1.5-1.4 2.8-3 2.6C10 19.3 4.7 14 4 6.5c-.2-1.6 1.1-4 2.6-4z"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 6.5l8.5 7 8.5-7"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></symbol>
-    <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.6V4.4a22 22 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.4H7.6V14h2.7v8z"/></symbol>
-    <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7z"/></symbol>
-    <symbol id="i-switch" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2M20 4v4h-4M4 20v-4h4"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
-    <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
-    <symbol id="i-upload" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 18l5.5-5 4 3.5 3-2.5 4.5 4"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <!-- Hand-drawn look: a gentle wobble applied to the SVG artwork -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>
+      </filter>
+      <symbol id="snowman" viewBox="0 0 120 120">
+        <circle cx="60" cy="72" r="40" fill="#fff" stroke="#3b4a52" stroke-width="3"/>
+        <path d="M22 52 Q60 8 98 52 Z" fill="#c8423a" stroke="#3b4a52" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="18" y="46" width="84" height="14" rx="7" fill="#fff" stroke="#3b4a52" stroke-width="3"/>
+        <circle cx="60" cy="18" r="9" fill="#fff" stroke="#3b4a52" stroke-width="3"/>
+        <circle cx="46" cy="74" r="3.6" fill="#3b4a52"/>
+        <circle cx="74" cy="74" r="3.6" fill="#3b4a52"/>
+        <ellipse cx="38" cy="86" rx="6" ry="3.5" fill="#f4a7a7"/>
+        <ellipse cx="82" cy="86" rx="6" ry="3.5" fill="#f4a7a7"/>
+        <path d="M58 80 L72 86 L58 88 Z" fill="#f08a3c" stroke="#3b4a52" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
   </svg>
 
-  <!-- Festive loader (shown only on the first visit of a session, max ~1s) -->
-  <div class="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <svg class="loader__tree" viewBox="0 0 80 100">
-        <polygon class="loader__tier loader__tier--3" points="40,40 10,88 70,88"/>
-        <polygon class="loader__tier loader__tier--2" points="40,24 16,64 64,64"/>
-        <polygon class="loader__tier loader__tier--1" points="40,10 22,42 58,42"/>
-        <use href="#i-star" x="31" y="0" width="18" height="18" class="loader__star"/>
-      </svg>
-      <p class="loader__text">Preparing the magic…</p>
-    </div>
-  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
 
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
-
-  <header class="site-header" id="top">
-    <div class="site-header__bar container">
-      <a class="brand" href="#top" aria-label="Christmas Wonderland, back to top">
-        <svg class="brand__star" aria-hidden="true"><use href="#i-star"/></svg>
-        <span class="brand__name">Christmas <em>Wonderland</em></span>
-      </a>
-
-      <nav class="nav" aria-label="Main">
-        <ul class="nav__list" id="nav-list">
-          <li><a href="#about">About</a></li>
-          <li><a href="#specials">Specials</a></li>
-          <li><a href="#experiences">Experiences</a></li>
-          <li><a href="#photo-booth">Photo Booth</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#visit">Visit</a></li>
-        </ul>
-      </nav>
-
-      <div class="site-header__actions">
-        <button class="icon-btn music-toggle" type="button" aria-pressed="false" data-music-toggle>
-          <svg class="icon icon--off" aria-hidden="true"><use href="#i-mute"/></svg>
-          <svg class="icon icon--on" aria-hidden="true"><use href="#i-sound"/></svg>
-          <span class="visually-hidden" data-music-label>Play Christmas music</span>
-        </button>
-        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">
-          <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"/></svg>
-          <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"/></svg>
-          <span class="visually-hidden">Menu</span>
-        </button>
-      </div>
-    </div>
-    <ul class="lights" aria-hidden="true">
-      <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-      <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-      <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-    </ul>
+  <header class="logo">
+    <a href="#/" class="logo__link" aria-label="Christmas Wonderland Booth, home">
+      <svg class="logo__mark" aria-hidden="true" style="filter:url(#sketch)"><use href="#snowman"/></svg>
+      <!-- PLACEHOLDER: your booth name -->
+      <span class="logo__name">Christmas Wonderland Booth</span>
+    </a>
   </header>
 
   <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__sky" aria-hidden="true">
-        <span class="hero__moon"></span>
-        <svg class="hero__village" viewBox="0 0 1440 220" preserveAspectRatio="none">
-          <path d="M0 150 L80 150 L80 110 L110 85 L140 110 L140 150 L200 150 L200 95 L240 60 L280 95 L280 150 L360 150 L360 120 L390 100 L420 120 L420 150 L520 150 L520 80 L535 40 L550 80 L550 150 L640 150 L640 105 L680 75 L720 105 L720 150 L820 150 L820 120 L850 95 L880 120 L880 150 L960 150 L960 70 L1000 40 L1040 70 L1040 150 L1120 150 L1120 110 L1150 88 L1180 110 L1180 150 L1260 150 L1260 98 L1300 70 L1340 98 L1340 150 L1440 150 L1440 220 L0 220 Z" fill="#0d1a2d"/>
-          <g fill="#D4AF37" opacity=".75">
-            <rect x="225" y="105" width="10" height="12" rx="1"/><rect x="250" y="105" width="10" height="12" rx="1"/>
-            <rect x="665" y="115" width="10" height="12" rx="1"/><rect x="985" y="85" width="10" height="12" rx="1"/>
-            <rect x="1008" y="85" width="10" height="12" rx="1"/><rect x="1290" y="110" width="10" height="12" rx="1"/>
-            <rect x="100" y="122" width="9" height="10" rx="1"/><rect x="845" y="128" width="9" height="10" rx="1"/>
-          </g>
-          <path d="M0 180 Q360 150 720 175 T1440 168 V220 H0Z" fill="#FFFDF5" opacity=".9"/>
-        </svg>
-      </div>
+    <!-- ============ HOME: pick a frame ============ -->
+    <section class="view view--home" data-view="home" aria-labelledby="home-title">
+      <h1 id="home-title" class="sr-only">Christmas Wonderland Booth: choose your photo frame</h1>
 
-      <div class="hero__inner container">
-        <div class="hero__content">
-          <!-- PLACEHOLDER: market name and season dates -->
-          <p class="eyebrow"><svg aria-hidden="true"><use href="#i-star"/></svg> Your Christmas Market · <span class="nowrap">Nov 28 – Dec 31</span></p>
-          <h1 class="hero__title" id="hero-title">Welcome to <span class="script">Christmas Wonderland</span></h1>
-          <p class="hero__subtitle">Where every moment feels like Christmas.</p>
-          <div class="hero__ctas">
-            <a class="btn btn--gold" href="#specials">Explore Our Booth</a>
-            <a class="btn btn--ghost" href="#experiences">Discover the Magic</a>
-          </div>
-          <ul class="hero__facts">
-            <li><svg aria-hidden="true"><use href="#i-clock"/></svg> Open daily · 10:00 – 22:00</li>
-            <li><svg aria-hidden="true"><use href="#i-camera"/></svg> Free Christmas photo booth</li>
-          </ul>
-        </div>
+      <div class="stage" data-stage>
+        <svg class="booth" viewBox="0 0 520 480" role="img" aria-labelledby="booth-label">
+          <title id="booth-label">A little Christmas photo booth</title>
+          <g style="filter:url(#sketch)" stroke="#3b4a52" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+            <!-- floating decorations -->
+            <g class="float float--1"><circle cx="40" cy="70" r="15" fill="none" stroke="#9fc3da"/><circle cx="74" cy="44" r="9" fill="none" stroke="#9fc3da"/><circle cx="62" cy="100" r="7" fill="none" stroke="#9fc3da"/></g>
+            <g class="float float--2" fill="none"><path d="M38 250 v36 M20 268 h36 M25 255 l26 26 M51 255 l-26 26"/></g>
+            <g class="float float--3"><path d="M468 46 q6 -10 12 0" fill="none"/><circle cx="474" cy="64" r="16" fill="var(--b-orn, #c8423a)"/><path d="M466 60 q8 -6 16 0" fill="none" stroke="#fff" stroke-width="2"/></g>
+            <g class="float float--4"><path d="M478 420 l8 -18 l8 18 l-14 -11 h18 Z" fill="#e7c25a"/></g>
 
-        <div class="hero__art">
-          <svg class="booth-art" viewBox="0 0 640 600" role="img" aria-labelledby="booth-art-title">
-            <title id="booth-art-title">An illustrated wooden Christmas market booth with a snowy roof, string lights, lanterns and gifts, next to a glowing Christmas tree.</title>
-            <defs>
-              <radialGradient id="g-warm" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#FFD97A" stop-opacity=".55"/>
-                <stop offset="1" stop-color="#FFD97A" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="g-lantern" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/>
-                <stop offset=".4" stop-color="#FFC94D" stop-opacity=".45"/>
-                <stop offset="1" stop-color="#FFC94D" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#8B5A34"/>
-                <stop offset="1" stop-color="#5E3A1F"/>
-              </linearGradient>
-              <linearGradient id="g-wall" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#4a2c17"/>
-                <stop offset="1" stop-color="#6b4226"/>
-              </linearGradient>
-              <linearGradient id="g-tree" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#0f3322"/>
-                <stop offset=".5" stop-color="#1a5238"/>
-                <stop offset="1" stop-color="#0f3322"/>
-              </linearGradient>
-              <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="4" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-
-            <circle cx="300" cy="320" r="290" fill="url(#g-warm)"/>
-
-            <!-- ground -->
-            <ellipse cx="330" cy="548" rx="330" ry="44" fill="#F5EBD8"/>
-            <ellipse cx="310" cy="556" rx="290" ry="30" fill="#FFFDF5"/>
-
-            <!-- tree -->
-            <g class="art-tree">
-              <rect x="530" y="440" width="24" height="70" fill="#5E3A1F"/>
-              <polygon points="542,260 452,450 632,450" fill="url(#g-tree)"/>
-              <polygon points="542,190 468,340 616,340" fill="url(#g-tree)"/>
-              <polygon points="542,128 488,240 596,240" fill="url(#g-tree)"/>
-              <path d="M452 450 Q470 438 490 450 Q510 438 530 450 Q550 438 570 450 Q592 438 612 450 Q622 442 632 450 L632 456 L452 456Z" fill="#FFFDF5" opacity=".9"/>
-              <path d="M468 340 Q486 330 504 340 Q522 330 542 340 Q560 330 578 340 Q598 330 616 340 L616 345 L468 345Z" fill="#FFFDF5" opacity=".85"/>
-              <path d="M488 240 Q502 232 516 240 Q530 232 544 240 Q558 232 572 240 Q586 232 596 240 L596 244 L488 244Z" fill="#FFFDF5" opacity=".85"/>
-              <path d="M500 220 Q540 250 590 228 M482 310 Q540 345 604 312 M466 410 Q540 450 620 412" fill="none" stroke="#D4AF37" stroke-width="2" opacity=".6"/>
-              <g class="twinkle">
-                <circle cx="515" cy="232" r="5" fill="#ffd36b"/><circle cx="560" cy="236" r="5" fill="#ff7b7b"/>
-                <circle cx="500" cy="322" r="5" fill="#9ae6b4"/><circle cx="545" cy="330" r="5" fill="#ffd36b"/><circle cx="590" cy="320" r="5" fill="#ff7b7b"/>
-                <circle cx="490" cy="420" r="5" fill="#ff7b7b"/><circle cx="530" cy="432" r="5" fill="#9ae6b4"/><circle cx="575" cy="430" r="5" fill="#ffd36b"/><circle cx="612" cy="416" r="5" fill="#9ae6b4"/>
-              </g>
-              <g>
-                <circle cx="530" cy="200" r="7" fill="#B22222"/><circle cx="565" cy="270" r="8" fill="#D4AF37"/>
-                <circle cx="512" cy="282" r="8" fill="#B22222"/><circle cx="520" cy="380" r="9" fill="#D4AF37"/>
-                <circle cx="580" cy="372" r="9" fill="#B22222"/><circle cx="548" cy="296" r="6" fill="#FFFDF5"/>
-              </g>
-              <polygon class="art-star" filter="url(#f-glow)" points="542,92 549,110 568,111 553,123 558,142 542,131 526,142 531,123 516,111 535,110" fill="#D4AF37"/>
-            </g>
-
-            <!-- booth roof gable -->
-            <polygon points="90,248 250,140 410,248" fill="url(#g-wood)"/>
-            <path d="M120 248 L250 160 L380 248" fill="none" stroke="#4a2c17" stroke-width="3" opacity=".5"/>
-            <!-- wreath -->
-            <circle cx="250" cy="178" r="17" fill="none" stroke="#123D2A" stroke-width="10"/>
-            <circle cx="250" cy="178" r="17" fill="none" stroke="#1d5a3e" stroke-width="4" stroke-dasharray="3 5"/>
-            <circle cx="241" cy="166" r="2.5" fill="#B22222"/><circle cx="262" cy="172" r="2.5" fill="#B22222"/><circle cx="248" cy="194" r="2.5" fill="#B22222"/>
-            <path d="M250 195 l-9 10 l6 1 l3-8 l3 8 l6-1z" fill="#B22222"/>
-            <!-- roof -->
-            <path d="M40 262 L250 112 L460 262" fill="none" stroke="#3d2414" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M30 258 L250 100 L470 258 Q462 270 452 262 Q446 278 434 266 L250 132 L66 266 Q54 278 48 262 Q38 270 30 258Z" fill="#FFFDF5"/>
-            <path d="M120 200 q4 14 8 0 M190 150 q3 10 6 0 M310 150 q3 12 6 0 M380 200 q4 14 8 0" fill="#FFFDF5" stroke="#FFFDF5" stroke-width="4" stroke-linecap="round"/>
-
-            <!-- posts and back wall -->
-            <rect x="98" y="252" width="304" height="190" fill="url(#g-wall)"/>
-            <g stroke="#3d2414" stroke-width="2" opacity=".5">
-              <path d="M128 252V442M158 252V442M188 252V442M218 252V442M248 252V442M278 252V442M308 252V442M338 252V442M368 252V442"/>
-            </g>
-            <!-- shelf with goods -->
-            <rect x="110" y="352" width="280" height="8" fill="#3d2414"/>
-            <g>
-              <rect x="122" y="326" width="18" height="26" rx="3" fill="#F5EBD8"/><rect x="122" y="322" width="18" height="6" fill="#B22222"/>
-              <rect x="146" y="330" width="18" height="22" rx="3" fill="#F5EBD8"/><rect x="146" y="326" width="18" height="6" fill="#123D2A"/>
-              <circle cx="196" cy="340" r="11" fill="#B22222"/><circle cx="222" cy="342" r="9" fill="#D4AF37"/><circle cx="244" cy="340" r="11" fill="#1d5a3e"/>
-              <path d="M270 352 l12-30 l12 30z" fill="#1d5a3e"/><path d="M300 352 l10-24 l10 24z" fill="#123D2A"/>
-              <rect x="332" y="330" width="44" height="22" rx="3" fill="#B22222"/><rect x="351" y="330" width="6" height="22" fill="#D4AF37"/>
-            </g>
-            <rect x="80" y="236" width="18" height="300" rx="3" fill="#5E3A1F"/>
-            <rect x="402" y="236" width="18" height="300" rx="3" fill="#5E3A1F"/>
-
+            <!-- booth -->
+            <ellipse cx="258" cy="452" rx="190" ry="14" fill="#e6e2da" stroke="none"/>
+            <path d="M80 72 L102 48 L446 48 L424 72 Z" fill="var(--b-top)"/>
+            <path d="M424 72 L446 48 L446 424 L424 446 Z" fill="var(--b-dark)"/>
+            <rect x="80" y="72" width="344" height="374" fill="var(--b-main)"/>
             <!-- sign -->
-            <rect x="136" y="202" width="228" height="46" rx="8" fill="#B22222" stroke="#D4AF37" stroke-width="3"/>
-            <text x="250" y="233" text-anchor="middle" textLength="200" lengthAdjust="spacingAndGlyphs" font-family="'Great Vibes', cursive" font-size="25" fill="#FFE9A8">Christmas Wonderland</text>
-
-            <!-- awning -->
-            <g>
-              <rect x="70" y="252" width="360" height="26" fill="#FFFDF5"/>
-              <g fill="#B22222">
-                <rect x="70" y="252" width="30" height="26"/><rect x="130" y="252" width="30" height="26"/><rect x="190" y="252" width="30" height="26"/>
-                <rect x="250" y="252" width="30" height="26"/><rect x="310" y="252" width="30" height="26"/><rect x="370" y="252" width="30" height="26"/>
-                <circle cx="85" cy="278" r="15"/><circle cx="145" cy="278" r="15"/><circle cx="205" cy="278" r="15"/>
-                <circle cx="265" cy="278" r="15"/><circle cx="325" cy="278" r="15"/><circle cx="385" cy="278" r="15"/>
-              </g>
-              <g fill="#FFFDF5">
-                <circle cx="115" cy="278" r="15"/><circle cx="175" cy="278" r="15"/><circle cx="235" cy="278" r="15"/>
-                <circle cx="295" cy="278" r="15"/><circle cx="355" cy="278" r="15"/><circle cx="415" cy="278" r="15"/>
-              </g>
+            <rect x="80" y="72" width="344" height="66" fill="var(--b-sign)"/>
+            <text class="booth__sign" data-sign x="252" y="118" text-anchor="middle" fill="var(--b-letter)" stroke="#3b4a52" stroke-width="1.6" paint-order="stroke">SNOWY NIGHT</text>
+            <!-- left panel: sample strip -->
+            <rect x="96" y="154" width="112" height="196" fill="var(--b-sign)"/>
+            <g transform="rotate(-7 152 252)">
+              <rect x="122" y="170" width="62" height="160" fill="#fff"/>
+              <rect x="130" y="178" width="46" height="64" fill="var(--b-main)" stroke-width="1.8"/>
+              <rect x="130" y="252" width="46" height="64" fill="var(--b-main)" stroke-width="1.8"/>
+              <circle cx="153" cy="212" r="12" fill="#fff" stroke-width="1.8"/>
+              <circle cx="153" cy="286" r="12" fill="#fff" stroke-width="1.8"/>
             </g>
-
-            <!-- light garland -->
-            <path d="M74 300 Q119 322 164 300 T254 300 T344 300 T430 300" fill="none" stroke="#123D2A" stroke-width="5" stroke-linecap="round"/>
-            <g class="art-bulbs">
-              <circle cx="96" cy="311" r="6" fill="#ffd36b"/><circle cx="141" cy="311" r="6" fill="#ff6b6b"/>
-              <circle cx="186" cy="311" r="6" fill="#9ae6b4"/><circle cx="231" cy="311" r="6" fill="#ffd36b"/>
-              <circle cx="276" cy="311" r="6" fill="#ff6b6b"/><circle cx="321" cy="311" r="6" fill="#9ae6b4"/>
-              <circle cx="366" cy="311" r="6" fill="#ffd36b"/><circle cx="410" cy="311" r="6" fill="#ff6b6b"/>
-            </g>
-
-            <!-- lanterns -->
-            <g class="art-lantern">
-              <circle cx="60" cy="350" r="46" fill="url(#g-lantern)"/>
-              <path d="M80 300 h-20 v22" fill="none" stroke="#2a1a0e" stroke-width="3"/>
-              <path d="M50 322 h20 l4 8 v34 l-4 6 h-20 l-4-6 v-34z" fill="#2a1a0e"/>
-              <rect x="52" y="332" width="16" height="30" rx="3" fill="#FFE08A"/>
-            </g>
-            <g class="art-lantern art-lantern--2">
-              <circle cx="440" cy="350" r="46" fill="url(#g-lantern)"/>
-              <path d="M420 300 h20 v22" fill="none" stroke="#2a1a0e" stroke-width="3"/>
-              <path d="M430 322 h20 l4 8 v34 l-4 6 h-20 l-4-6 v-34z" fill="#2a1a0e"/>
-              <rect x="432" y="332" width="16" height="30" rx="3" fill="#FFE08A"/>
-            </g>
-
-            <!-- counter -->
-            <rect x="70" y="436" width="360" height="94" fill="url(#g-wood)"/>
-            <g stroke="#4a2c17" stroke-width="2" opacity=".6"><path d="M70 466H430M70 498H430"/></g>
-            <rect x="58" y="424" width="384" height="16" rx="4" fill="#3d2414"/>
-            <path d="M70 446 Q160 480 250 446 Q340 480 430 446" fill="none" stroke="#123D2A" stroke-width="9" stroke-linecap="round"/>
-            <path d="M70 446 Q160 480 250 446 Q340 480 430 446" fill="none" stroke="#1d5a3e" stroke-width="3" stroke-dasharray="2 6"/>
-            <path d="M250 446 l-14 -8 v16z M250 446 l14 -8 v16z" fill="#B22222"/><circle cx="250" cy="446" r="4" fill="#D4AF37"/>
-            <circle cx="160" cy="463" r="3" fill="#B22222"/><circle cx="340" cy="463" r="3" fill="#B22222"/>
-
-            <!-- goods on counter -->
-            <g>
-              <rect x="96" y="386" width="52" height="40" rx="3" fill="#B22222"/>
-              <rect x="118" y="386" width="8" height="40" fill="#D4AF37"/><rect x="96" y="402" width="52" height="7" fill="#D4AF37"/>
-              <path d="M122 386 c-12-14-22-4-14 0z M122 386 c12-14 22-4 14 0z" fill="#D4AF37"/>
-              <rect x="154" y="398" width="36" height="28" rx="3" fill="#123D2A"/>
-              <rect x="168" y="398" width="7" height="28" fill="#F5EBD8"/>
-            </g>
-            <g class="art-mugs">
-              <path class="steam" d="M296 382 q-6-10 0-18 q6-8 0-16" fill="none" stroke="#FFFDF5" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-              <path class="steam steam--2" d="M330 382 q-6-10 0-18 q6-8 0-16" fill="none" stroke="#FFFDF5" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-              <rect x="284" y="392" width="26" height="32" rx="5" fill="#FFFDF5"/><rect x="284" y="402" width="26" height="7" fill="#B22222"/>
-              <path d="M310 398 h5 a6 6 0 0 1 0 14 h-5" fill="none" stroke="#FFFDF5" stroke-width="4"/>
-              <rect x="318" y="392" width="26" height="32" rx="5" fill="#FFFDF5"/><rect x="318" y="402" width="26" height="7" fill="#123D2A"/>
-              <path d="M344 398 h5 a6 6 0 0 1 0 14 h-5" fill="none" stroke="#FFFDF5" stroke-width="4"/>
-            </g>
-            <g transform="translate(366 382) scale(.66)">
-              <use href="#i-gingerbread" width="64" height="64" color="#b06a35"/>
-            </g>
-            <g transform="translate(212 394) scale(.48)">
-              <use href="#i-candycane" width="64" height="64" color="#B22222"/>
-            </g>
-
-            <!-- gifts on the ground -->
-            <g>
-              <rect x="440" y="492" width="46" height="40" rx="3" fill="#D4AF37"/><rect x="459" y="492" width="8" height="40" fill="#B22222"/>
-              <rect x="482" y="508" width="40" height="28" rx="3" fill="#B22222"/><rect x="498" y="508" width="7" height="28" fill="#FFFDF5"/>
-              <rect x="20" y="504" width="40" height="32" rx="3" fill="#123D2A"/><rect x="36" y="504" width="8" height="32" fill="#D4AF37"/>
-            </g>
-          </svg>
-        </div>
+            <!-- coin plaque -->
+            <rect x="124" y="372" width="56" height="38" rx="4" fill="var(--b-orn, #c8423a)"/>
+            <path d="M144 391 h16" stroke-width="3"/>
+            <!-- doorway with curtain -->
+            <rect x="224" y="154" width="184" height="292" fill="var(--b-curtain)"/>
+            <path d="M256 154 q-8 146 0 292 M292 154 q8 146 0 292 M330 154 q-8 146 0 292 M368 154 q8 146 0 292" fill="none" stroke-opacity=".45"/>
+            <rect x="224" y="148" width="184" height="12" rx="6" fill="#e7c25a"/>
+            <!-- presents -->
+            <rect x="92" y="420" width="38" height="26" fill="#2f7a55"/><path d="M111 420 v26 M92 433 h38" stroke="#e7c25a" stroke-width="3"/>
+            <rect x="136" y="410" width="30" height="36" fill="#f4efe6"/><path d="M151 410 v36" stroke="#c8423a" stroke-width="3"/>
+            <!-- snow at the base -->
+            <path d="M80 446 q30 -16 60 -4 q30 -14 64 -2 q34 -16 70 -2 q36 -14 70 -2 q30 -10 80 8 Z" fill="#fff"/>
+          </g>
+        </svg>
+        <!-- live preview of the selected frame, drawn by js/booth.js -->
+        <canvas class="stage__strip" data-preview width="270" height="338" aria-hidden="true"></canvas>
       </div>
 
-      <a class="hero__scroll" href="#about" aria-label="Scroll to About">
-        <span></span>
-      </a>
+      <div class="picker" role="group" aria-label="Photo frame">
+        <button class="icon-btn" type="button" data-theme-prev aria-label="Previous frame">&#8249;</button>
+        <p class="picker__name" aria-live="polite"><span data-theme-name>Snowy Night</span> <span class="picker__count" data-theme-count>1 / 3</span></p>
+        <button class="icon-btn" type="button" data-theme-next aria-label="Next frame">&#8250;</button>
+      </div>
+      <a class="btn" href="#/menu" data-select>Select</a>
     </section>
 
-    <!-- ============ ORNAMENT GARLAND (interactive) ============ -->
-    <div class="garland" aria-label="Christmas ornaments you can ring" role="group">
-      <svg class="garland__rope" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 10 Q150 55 300 22 T600 22 T900 22 T1200 10" fill="none" stroke="#123D2A" stroke-width="10" stroke-linecap="round"/>
-        <path d="M0 10 Q150 55 300 22 T600 22 T900 22 T1200 10" fill="none" stroke="#2c7a52" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
-      </svg>
-      <div class="garland__ornaments">
-        <button type="button" class="ornament ornament--red" data-note="0" aria-label="Ring the red ornament"><span class="ornament__string"></span><svg aria-hidden="true"><use href="#i-ornament"/></svg></button>
-        <button type="button" class="ornament ornament--gold" data-note="1" aria-label="Ring the gold ornament"><span class="ornament__string"></span><svg aria-hidden="true"><use href="#i-ornament"/></svg></button>
-        <button type="button" class="ornament ornament--green" data-note="2" aria-label="Ring the green ornament"><span class="ornament__string"></span><svg aria-hidden="true"><use href="#i-ornament"/></svg></button>
-        <button type="button" class="ornament ornament--white" data-note="3" aria-label="Ring the snow-white ornament"><span class="ornament__string"></span><svg aria-hidden="true"><use href="#i-ornament"/></svg></button>
-        <button type="button" class="ornament ornament--red" data-note="4" aria-label="Ring the second red ornament"><span class="ornament__string"></span><svg aria-hidden="true"><use href="#i-ornament"/></svg></button>
-        <button type="button" class="ornament ornament--gold" data-note="5" aria-label="Ring the second gold ornament"><span class="ornament__string"></span><svg aria-hidden="true"><use href="#i-ornament"/></svg></button>
-        <button type="button" class="ornament ornament--green" data-note="6" aria-label="Ring the second green ornament"><span class="ornament__string"></span><svg aria-hidden="true"><use href="#i-ornament"/></svg></button>
+    <!-- ============ MENU ============ -->
+    <section class="view view--menu" data-view="menu" aria-labelledby="menu-title" hidden>
+      <h1 id="menu-title" class="title">
+        <svg class="title__svg" viewBox="0 0 600 110" aria-hidden="true">
+          <text data-title x="300" y="80" text-anchor="middle" fill="var(--b-letter)" stroke="#3b4a52" stroke-width="2.4" paint-order="stroke" style="filter:url(#sketch)">SNOWY NIGHT</text>
+        </svg>
+        <span class="sr-only" data-title-text>Snowy Night</span>
+      </h1>
+      <div class="stack">
+        <a class="btn btn--big" href="#/camera">Take photos</a>
+        <a class="btn btn--big" href="#/upload">Upload photos</a>
       </div>
-      <p class="garland__hint">Tap an ornament <span class="garland__hint-sound">(turn on sound to hear it ring)</span></p>
-    </div>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="section section--cream about" id="about" aria-labelledby="about-title">
-      <div class="container about__grid">
-        <div class="about__text reveal">
-          <p class="eyebrow eyebrow--red"><svg aria-hidden="true"><use href="#i-star"/></svg> About the booth</p>
-          <h2 class="section-title" id="about-title">A little wooden chalet, <em>full of Christmas</em></h2>
-          <!-- PLACEHOLDER: replace with your own story -->
-          <p>Tucked between the twinkling stalls of the market, Christmas Wonderland is our cosy corner of the season: a hand-built chalet glowing with lanterns, piled with gifts and smelling of cinnamon and cocoa.</p>
-          <p>Inspired by the old Christmas markets of Europe, we bring together warm treats, handmade gifts and small moments of magic, from Santa's visits to a free photo booth where you can take home a memory of the night.</p>
-          <ul class="about__stats">
-            <li><strong>12+</strong><span>seasons of Christmas cheer</span></li>
-            <li><strong>40</strong><span>handmade gift ideas</span></li>
-            <li><strong>∞</strong><span>cups of hot cocoa</span></li>
-          </ul>
-        </div>
-        <div class="about__card reveal">
-          <div class="glass-card">
-            <svg class="about__ribbon" viewBox="0 0 120 40" aria-hidden="true"><path d="M0 8h120l-10 12 10 12H0l10-12z" fill="#B22222"/></svg>
-            <h3>What you'll find</h3>
-            <ul class="check-list">
-              <li>Steaming cocoa, cider and roasted chestnuts</li>
-              <li>Gingerbread and festive sweets, baked fresh</li>
-              <li>Hand-painted ornaments and gift sets</li>
-              <li>Santa's corner on weekend evenings</li>
-              <li>Free gift wrapping with every purchase</li>
-              <li>A free Christmas photo booth</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      <p class="note" data-inapp hidden>
+        This app's built-in browser can't open the camera. Tap <strong>⋯</strong> and choose <strong>Open in browser</strong>, or use <em>Upload photos</em>.
+      </p>
+      <a class="back" href="#/">&#8249; Choose another frame</a>
     </section>
 
-    <!-- ============ SPECIALS ============ -->
-    <section class="section section--green specials" id="specials" aria-labelledby="specials-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><svg aria-hidden="true"><use href="#i-star"/></svg> Christmas Specials</p>
-          <h2 class="section-title" id="specials-title">Treats &amp; treasures <em>from our counter</em></h2>
-          <p class="section-lead">Warm drinks for cold hands, sweets for the journey home and little gifts for the people you love.</p>
-        </header>
-
-        <!-- PLACEHOLDER: product names, descriptions and prices -->
-        <ul class="cards">
-          <li class="card reveal">
-            <div class="card__icon card__icon--red"><svg aria-hidden="true"><use href="#i-mug"/></svg></div>
-            <span class="card__tag">Bestseller</span>
-            <h3 class="card__title">Spiced Hot Cocoa</h3>
-            <p class="card__text">Rich chocolate with cinnamon and a cloud of whipped cream. Marshmallows on request.</p>
-            <p class="card__price">From <strong>$4.50</strong></p>
-          </li>
-          <li class="card reveal">
-            <div class="card__icon card__icon--gold"><svg aria-hidden="true"><use href="#i-gingerbread"/></svg></div>
-            <h3 class="card__title">Gingerbread Friends</h3>
-            <p class="card__text">Soft, spiced and iced by hand every morning. Take one, or a whole family in a gift tin.</p>
-            <p class="card__price">From <strong>$3.00</strong></p>
-          </li>
-          <li class="card reveal">
-            <div class="card__icon card__icon--green"><svg aria-hidden="true"><use href="#i-chestnut"/></svg></div>
-            <h3 class="card__title">Roasted Chestnuts</h3>
-            <p class="card__text">Roasted over the open fire and served warm in a paper cone, just like the old markets.</p>
-            <p class="card__price">From <strong>$5.00</strong></p>
-          </li>
-          <li class="card reveal">
-            <div class="card__icon card__icon--red"><svg aria-hidden="true"><use href="#i-ornament"/></svg></div>
-            <span class="card__tag">Handmade</span>
-            <h3 class="card__title">Hand-painted Ornaments</h3>
-            <p class="card__text">Glass baubles painted by local artists. Ask us to add a name for a personal keepsake.</p>
-            <p class="card__price">From <strong>$12.00</strong></p>
-          </li>
-          <li class="card reveal">
-            <div class="card__icon card__icon--gold"><svg aria-hidden="true"><use href="#i-gift"/></svg></div>
-            <h3 class="card__title">Christmas Gift Sets</h3>
-            <p class="card__text">Ready-to-give boxes of sweets, candles and ornaments, wrapped with ribbon for free.</p>
-            <p class="card__price">From <strong>$25.00</strong></p>
-          </li>
-          <li class="card reveal">
-            <div class="card__icon card__icon--green"><svg aria-hidden="true"><use href="#i-candycane"/></svg></div>
-            <h3 class="card__title">Candy Canes &amp; Sweets</h3>
-            <p class="card__text">Peppermint canes, fudge and sugared almonds, the classic taste of a Christmas market.</p>
-            <p class="card__price">From <strong>$2.00</strong></p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ EXPERIENCES ============ -->
-    <section class="section section--night experiences" id="experiences" aria-labelledby="experiences-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><svg aria-hidden="true"><use href="#i-star"/></svg> Christmas Experiences</p>
-          <h2 class="section-title" id="experiences-title">Come for a cocoa, <em>stay for the magic</em></h2>
-          <p class="section-lead">Five little ways to make your visit one to remember.</p>
-        </header>
-
-        <div class="experiences__grid">
-          <article class="exp exp--feature reveal">
-            <div class="exp__icon"><svg aria-hidden="true"><use href="#i-camera"/></svg></div>
-            <h3>Christmas Photo Booth</h3>
-            <p>Strike a pose with festive frames and stickers, right on your phone. Your photo is made on your device and saved straight to your gallery.</p>
-            <a class="btn btn--gold btn--small" href="#photo-booth">Open the photo booth</a>
-          </article>
-
-          <article class="exp reveal">
-            <div class="exp__icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></div>
-            <h3>Gift-Giving Station</h3>
-            <p>Pick a present below to see what's inside. At the booth, we wrap anything you buy for free.</p>
-            <div class="gifts" role="group" aria-label="Pick a gift to unwrap">
-              <button type="button" class="gift gift--red" aria-label="Unwrap the red gift"><span class="gift__lid"></span><span class="gift__box"></span></button>
-              <button type="button" class="gift gift--green" aria-label="Unwrap the green gift"><span class="gift__lid"></span><span class="gift__box"></span></button>
-              <button type="button" class="gift gift--gold" aria-label="Unwrap the gold gift"><span class="gift__lid"></span><span class="gift__box"></span></button>
-            </div>
-            <p class="gifts__message" aria-live="polite" data-gift-message></p>
-          </article>
-
-          <article class="exp reveal">
-            <div class="exp__icon"><svg aria-hidden="true"><use href="#i-santa"/></svg></div>
-            <h3>Santa's Corner</h3>
-            <!-- PLACEHOLDER: Santa's schedule -->
-            <p>Santa visits on Friday and Saturday evenings from 17:00 to 20:00. Bring your wish list and a big smile.</p>
-          </article>
-
-          <article class="exp reveal">
-            <div class="exp__icon"><svg aria-hidden="true"><use href="#i-mug"/></svg></div>
-            <h3>Holiday Treats</h3>
-            <p>Watch chestnuts roast and gingerbread get its icing. Little helpers can decorate their own cookie.</p>
-          </article>
-
-          <article class="exp reveal">
-            <div class="exp__icon"><svg aria-hidden="true"><use href="#i-game"/></svg></div>
-            <h3>Christmas Games</h3>
-            <p>Ring-toss onto the reindeer antlers, guess the candy jar, and spin the wheel for a small prize.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PHOTO BOOTH ============ -->
-    <section class="section section--cream booth" id="photo-booth" aria-labelledby="booth-title">
-      <div class="container">
-        <header class="section-head section-head--dark reveal">
-          <p class="eyebrow eyebrow--red"><svg aria-hidden="true"><use href="#i-camera"/></svg> Christmas Photo Booth</p>
-          <h2 class="section-title" id="booth-title">Say <em>“Merry Christmas!”</em></h2>
-          <p class="section-lead">Choose a frame, add a few stickers and snap. Then save it to your phone or share it with friends.</p>
-          <p class="privacy-note"><svg aria-hidden="true"><use href="#i-lock"/></svg> Your photo never leaves your device. Nothing is uploaded or stored.</p>
-        </header>
-
-        <div class="pb" data-photobooth>
-          <div class="pb__notice" data-pb-inapp hidden>
-            <strong>Open this page in Safari or Chrome to use the camera.</strong>
-            Apps like Instagram and Facebook block the camera inside their own browser. Tap the “…” menu and choose “Open in browser”.
-          </div>
-
-          <div class="pb__stage-wrap">
-            <div class="pb__stage">
-              <canvas class="pb__canvas" width="1080" height="1350" tabindex="0" aria-label="Photo booth preview. With stickers added: press Enter to select the next sticker, arrow keys to move it, plus and minus to resize, Delete to remove it." data-pb-canvas></canvas>
-
-              <div class="pb__start" data-pb-start>
-                <svg class="pb__start-icon" aria-hidden="true"><use href="#i-camera"/></svg>
-                <p class="pb__start-title">Ready for your Christmas photo?</p>
-                <p class="pb__start-text">We'll ask for permission to use your camera. It turns off as soon as you leave.</p>
-                <button type="button" class="btn btn--red" data-pb-action="start">Start camera</button>
-                <label class="btn btn--ghost-dark pb__upload">
-                  <svg aria-hidden="true"><use href="#i-upload"/></svg> Use a photo instead
-                  <input type="file" accept="image/*" class="visually-hidden" data-pb-file>
-                </label>
-                <p class="pb__error" role="alert" data-pb-error></p>
-              </div>
-
-              <div class="pb__countdown" aria-hidden="true" data-pb-countdown></div>
-              <div class="pb__flash" aria-hidden="true" data-pb-flash></div>
-            </div>
-
-            <div class="pb__controls" data-pb-controls hidden>
-              <button type="button" class="pb__shutter" data-pb-action="snap" aria-label="Take photo (3 second countdown)"><span></span></button>
-              <div class="pb__controls-row">
-                <button type="button" class="btn btn--ghost-dark btn--small" data-pb-action="switch" hidden><svg aria-hidden="true"><use href="#i-switch"/></svg> Flip camera</button>
-                <button type="button" class="btn btn--ghost-dark btn--small" data-pb-action="stop">Stop camera</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="pb__panel">
-            <fieldset class="pb__group">
-              <legend>1. Choose a frame</legend>
-              <div class="pb__frames" data-pb-frames>
-                <label class="pb__frame"><input type="radio" name="pb-frame" value="wreath" checked><span class="pb__frame-swatch pb__frame-swatch--wreath"></span><span>Wreath</span></label>
-                <label class="pb__frame"><input type="radio" name="pb-frame" value="polaroid"><span class="pb__frame-swatch pb__frame-swatch--polaroid"></span><span>Polaroid</span></label>
-                <label class="pb__frame"><input type="radio" name="pb-frame" value="market"><span class="pb__frame-swatch pb__frame-swatch--market"></span><span>Market stall</span></label>
-                <label class="pb__frame"><input type="radio" name="pb-frame" value="globe"><span class="pb__frame-swatch pb__frame-swatch--globe"></span><span>Snow globe</span></label>
-              </div>
-            </fieldset>
-
-            <fieldset class="pb__group">
-              <legend>2. Add stickers <span class="pb__hint">then drag them into place</span></legend>
-              <div class="pb__stickers" data-pb-stickers>
-                <button type="button" class="pb__sticker" data-sticker="hat" aria-label="Add Santa hat sticker"><canvas width="96" height="96" data-sticker-preview="hat" aria-hidden="true"></canvas></button>
-                <button type="button" class="pb__sticker" data-sticker="antlers" aria-label="Add reindeer antlers sticker"><canvas width="96" height="96" data-sticker-preview="antlers" aria-hidden="true"></canvas></button>
-                <button type="button" class="pb__sticker" data-sticker="star" aria-label="Add gold star sticker"><canvas width="96" height="96" data-sticker-preview="star" aria-hidden="true"></canvas></button>
-                <button type="button" class="pb__sticker" data-sticker="ornament" aria-label="Add ornament sticker"><canvas width="96" height="96" data-sticker-preview="ornament" aria-hidden="true"></canvas></button>
-                <button type="button" class="pb__sticker" data-sticker="holly" aria-label="Add holly sticker"><canvas width="96" height="96" data-sticker-preview="holly" aria-hidden="true"></canvas></button>
-                <button type="button" class="pb__sticker" data-sticker="bow" aria-label="Add red bow sticker"><canvas width="96" height="96" data-sticker-preview="bow" aria-hidden="true"></canvas></button>
-              </div>
-              <div class="pb__sticker-tools" data-pb-sticker-tools hidden>
-                <button type="button" class="btn btn--ghost-dark btn--small" data-pb-action="smaller" aria-label="Make selected sticker smaller">−</button>
-                <button type="button" class="btn btn--ghost-dark btn--small" data-pb-action="bigger" aria-label="Make selected sticker bigger">+</button>
-                <button type="button" class="btn btn--ghost-dark btn--small" data-pb-action="remove">Remove sticker</button>
-                <button type="button" class="btn btn--ghost-dark btn--small" data-pb-action="clear">Clear all</button>
-              </div>
-            </fieldset>
-
-            <div class="pb__result" data-pb-result hidden>
-              <h3 class="pb__result-title">Your Christmas photo ✨</h3>
-              <img class="pb__result-img" alt="Your Christmas photo with the selected frame and stickers" data-pb-result-img>
-              <div class="pb__result-actions">
-                <button type="button" class="btn btn--red" data-pb-action="share" hidden><svg aria-hidden="true"><use href="#i-share"/></svg> Save / Share</button>
-                <a class="btn btn--gold" download="christmas-wonderland.jpg" data-pb-download><svg aria-hidden="true"><use href="#i-download"/></svg> Download</a>
-                <button type="button" class="btn btn--ghost-dark" data-pb-action="retake">Take another</button>
-              </div>
-              <p class="pb__result-tip">On iPhone, tap <strong>Save / Share</strong> and choose <strong>Save Image</strong> to put it in your Photos.</p>
-            </div>
-          </div>
-        </div>
-        <p class="visually-hidden" aria-live="polite" data-pb-status></p>
-      </div>
-    </section>
-
-    <!-- ============ GALLERY ============ -->
-    <section class="section section--green gallery" id="gallery" aria-labelledby="gallery-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><svg aria-hidden="true"><use href="#i-star"/></svg> Photo Gallery</p>
-          <h2 class="section-title" id="gallery-title">Moments from <em>the booth</em></h2>
-          <p class="section-lead">A peek at the lights, the decorations and the happy faces of the season.</p>
-        </header>
-
-        <div class="filters" role="group" aria-label="Filter gallery">
-          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter" data-filter="booth" aria-pressed="false">The booth</button>
-          <button type="button" class="filter" data-filter="decor" aria-pressed="false">Decorations</button>
-          <button type="button" class="filter" data-filter="moments" aria-pressed="false">Festive moments</button>
-        </div>
-
-        <!-- PLACEHOLDER: replace these illustrations with your own photos (see README) -->
-        <ul class="gallery__grid">
-          <li class="gallery__item gallery__item--wide" data-category="booth">
-            <button type="button" class="gallery__btn" data-full="assets/gallery/booth-night.svg" data-caption="The booth glowing on a snowy evening">
-              <img src="assets/gallery/booth-night.svg" alt="The booth glowing on a snowy evening" width="800" height="600" loading="lazy" decoding="async">
-              <span class="gallery__caption">The booth at night</span>
-            </button>
-          </li>
-          <li class="gallery__item" data-category="decor">
-            <button type="button" class="gallery__btn" data-full="assets/gallery/ornaments.svg" data-caption="Hand-painted glass ornaments">
-              <img src="assets/gallery/ornaments.svg" alt="Hand-painted glass ornaments" width="800" height="600" loading="lazy" decoding="async">
-              <span class="gallery__caption">Hand-painted ornaments</span>
-            </button>
-          </li>
-          <li class="gallery__item" data-category="moments">
-            <button type="button" class="gallery__btn" data-full="assets/gallery/cocoa.svg" data-caption="Hot cocoa by lantern light">
-              <img src="assets/gallery/cocoa.svg" alt="Two mugs of hot cocoa by lantern light" width="800" height="600" loading="lazy" decoding="async">
-              <span class="gallery__caption">Cocoa by lantern light</span>
-            </button>
-          </li>
-          <li class="gallery__item" data-category="decor">
-            <button type="button" class="gallery__btn" data-full="assets/gallery/wreath.svg" data-caption="Our handmade door wreath">
-              <img src="assets/gallery/wreath.svg" alt="A handmade wreath with a red bow" width="800" height="600" loading="lazy" decoding="async">
-              <span class="gallery__caption">Handmade wreath</span>
-            </button>
-          </li>
-          <li class="gallery__item" data-category="moments">
-            <button type="button" class="gallery__btn" data-full="assets/gallery/gifts.svg" data-caption="Gifts wrapped and ready to go">
-              <img src="assets/gallery/gifts.svg" alt="A pile of wrapped gifts under a tree" width="800" height="600" loading="lazy" decoding="async">
-              <span class="gallery__caption">Wrapped with love</span>
-            </button>
-          </li>
-          <li class="gallery__item gallery__item--wide" data-category="booth">
-            <button type="button" class="gallery__btn" data-full="assets/gallery/market.svg" data-caption="The Christmas market at dusk">
-              <img src="assets/gallery/market.svg" alt="A row of Christmas market stalls at dusk" width="800" height="600" loading="lazy" decoding="async">
-              <span class="gallery__caption">The market at dusk</span>
-            </button>
-          </li>
-        </ul>
+    <!-- ============ STUDIO: camera or upload ============ -->
+    <section class="view view--studio" data-view="studio" aria-labelledby="studio-title" hidden>
+      <h1 id="studio-title" class="sr-only" data-studio-title>Take photos</h1>
+      <div class="frame">
+        <canvas class="frame__canvas" data-canvas width="1080" height="1350" role="img" aria-label="Your photo strip"></canvas>
+        <div class="frame__badge" data-countdown hidden aria-hidden="true">3</div>
+        <div class="frame__flash" data-flash aria-hidden="true"></div>
+        <video data-video playsinline muted autoplay aria-hidden="true"></video>
       </div>
 
-      <dialog class="lightbox" data-lightbox aria-label="Photo viewer">
-        <figure class="lightbox__figure">
-          <img class="lightbox__img" alt="" data-lightbox-img>
-          <figcaption class="lightbox__caption" data-lightbox-caption></figcaption>
-        </figure>
-        <button type="button" class="lightbox__close icon-btn" data-lightbox-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-        <button type="button" class="lightbox__nav lightbox__nav--prev icon-btn" data-lightbox-prev aria-label="Previous photo"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
-        <button type="button" class="lightbox__nav lightbox__nav--next icon-btn" data-lightbox-next aria-label="Next photo"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
-      </dialog>
+      <p class="status" data-status role="status" aria-live="polite"></p>
+
+      <div class="controls" data-camera-controls>
+        <button class="btn" type="button" data-capture>Capture</button>
+        <button class="icon-btn icon-btn--lg" type="button" data-flip aria-label="Switch camera" hidden>&#8635;</button>
+      </div>
+      <div class="controls" data-upload-controls hidden>
+        <label class="btn">
+          <span data-upload-label>Upload photo</span>
+          <input class="sr-only" type="file" accept="image/*" multiple data-file>
+        </label>
+        <button class="btn btn--ghost" type="button" data-clear hidden>Start over</button>
+      </div>
+      <a class="back" href="#/menu">&#8249; Back</a>
     </section>
 
-    <!-- ============ VISIT / CONTACT ============ -->
-    <section class="section section--night visit" id="visit" aria-labelledby="visit-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><svg aria-hidden="true"><use href="#i-pin"/></svg> Contact &amp; Location</p>
-          <h2 class="section-title" id="visit-title">Find us <em>at the market</em></h2>
-          <p class="section-lead">Follow the smell of cinnamon and the sound of jingle bells.</p>
-        </header>
-
-        <!-- PLACEHOLDER: every value in this section -->
-        <div class="visit__grid">
-          <div class="glass-card visit__card reveal">
-            <h3><svg aria-hidden="true"><use href="#i-pin"/></svg> Location</h3>
-            <address>
-              Christmas Wonderland<br>
-              Stall 12, Your Christmas Market<br>
-              Market Square, Your City
-            </address>
-            <a class="btn btn--gold btn--small" href="https://www.google.com/maps/search/?api=1&amp;query=Market+Square" target="_blank" rel="noopener">Open in Maps</a>
-          </div>
-
-          <div class="glass-card visit__card reveal">
-            <h3><svg aria-hidden="true"><use href="#i-clock"/></svg> Opening hours</h3>
-            <p class="visit__season">Nov 28 – Dec 31, 2026</p>
-            <table class="hours">
-              <caption class="visually-hidden">Opening hours</caption>
-              <tbody>
-                <tr><th scope="row">Mon – Thu</th><td>14:00 – 21:00</td></tr>
-                <tr><th scope="row">Fri – Sat</th><td>10:00 – 23:00</td></tr>
-                <tr><th scope="row">Sunday</th><td>10:00 – 20:00</td></tr>
-                <tr><th scope="row">Dec 24</th><td>10:00 – 15:00</td></tr>
-                <tr><th scope="row">Dec 25</th><td>Closed</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="glass-card visit__card reveal">
-            <h3><svg aria-hidden="true"><use href="#i-mail"/></svg> Say hello</h3>
-            <ul class="contact-list">
-              <li><a href="tel:+10000000000"><svg aria-hidden="true"><use href="#i-phone"/></svg> +1 (000) 000-0000</a></li>
-              <li><a href="mailto:hello@example.com"><svg aria-hidden="true"><use href="#i-mail"/></svg> hello@example.com</a></li>
-            </ul>
-            <p class="visit__social-label">Follow the magic</p>
-            <ul class="social">
-              <li><a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
-              <li><a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
-              <li><a href="https://tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
-            </ul>
-            <p class="visit__hashtag">Share your photos with <strong>#ChristmasWonderland</strong></p>
-          </div>
-        </div>
+    <!-- ============ RESULT ============ -->
+    <section class="view view--result" data-view="result" aria-labelledby="result-title" hidden>
+      <h1 id="result-title" class="sr-only">Your photo strip</h1>
+      <img class="result__img" data-result-img alt="Your Christmas photo strip" width="1080" height="1350">
+      <div class="controls controls--wrap">
+        <a class="btn" data-download download="christmas-wonderland.jpg" href="#">Download</a>
+        <button class="btn" type="button" data-share hidden>Share</button>
+      </div>
+      <p class="hint" data-ios-hint hidden>On iPhone: tap <strong>Share</strong> and choose <strong>Save Image</strong>, or press and hold the photo.</p>
+      <div class="controls controls--wrap">
+        <a class="btn btn--ghost" href="#/menu" data-again>Take again</a>
+        <a class="btn btn--ghost" href="#/">New frame</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <a class="brand" href="#top">
-        <svg class="brand__star" aria-hidden="true"><use href="#i-star"/></svg>
-        <span class="brand__name">Christmas <em>Wonderland</em></span>
-      </a>
-      <p>Where every moment feels like Christmas.</p>
-      <!-- PLACEHOLDER: owner name -->
-      <p class="site-footer__small">© 2026 Christmas Wonderland. Music is a traditional public-domain melody played live in your browser.</p>
-    </div>
+  <footer class="foot">
+    <p>Your photos stay on your device. Nothing is uploaded or saved.</p>
+    <!-- PLACEHOLDER: your market, stall and dates -->
+    <p>Find us at Your Christmas Market · Stall 12 · Nov 28 – Dec 31</p>
   </footer>
 </body>
 </html>

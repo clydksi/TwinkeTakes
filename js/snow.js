@@ -41,7 +41,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     // Fewer flakes on small screens to save battery.
-    var target = Math.round(Math.min(160, Math.max(45, width / 9)));
+    var target = Math.round(Math.min(90, Math.max(30, width / 16)));
     while (flakes.length < target) flakes.push(makeFlake(true));
     flakes.length = target;
   }
@@ -52,7 +52,7 @@
     wind = Math.sin(now / 7000) * 14;
 
     ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#b3cadb'; // soft blue so flakes show on the cream page
 
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];

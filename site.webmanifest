@@ -1,10 +1,10 @@
 {
-  "name": "Christmas Wonderland",
-  "short_name": "Wonderland",
+  "name": "Christmas Wonderland Booth",
+  "short_name": "Xmas Booth",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#14233B",
-  "theme_color": "#14233B",
+  "background_color": "#F4F2EE",
+  "theme_color": "#F4F2EE",
   "icons": [
     { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]

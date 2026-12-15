@@ -1,10 +1,14 @@
-# Christmas Wonderland: booth website
+# Christmas Wonderland Booth
 
-A festive, single-page website for a Christmas market booth. It includes animated snow, twinkling lights, ornaments you can ring, a gift station, a gallery and a **free Christmas photo booth** that runs entirely on the visitor's phone.
+A small, hand-drawn Christmas **photo booth** that runs entirely in the visitor's browser.
+
+1. **Home**: pick one of three frames (Snowy Night, Gingerbread, Merry & Bright) and tap **Select**.
+2. **Menu**: choose **Take photos** (camera) or **Upload photos** (from the gallery).
+3. **Studio**: press **Capture**. A 3‑2‑1 countdown takes two photos in a row.
+4. **Result**: **Download** the strip, or **Share** it on phones.
 
 - No build step, no frameworks and no dependencies: plain HTML, CSS and JavaScript.
-- No backend and no database. Nothing a visitor does is uploaded or stored.
-- Music is synthesised in the browser from a public-domain melody, so there are no audio files to license. It never autoplays.
+- No backend and no database. Photos never leave the visitor's device.
 
 ## Run it locally
 
@@ -20,34 +24,29 @@ Search the project for `PLACEHOLDER` to find every spot.
 
 | What | Where |
 | --- | --- |
-| Market name and season dates | `index.html`: hero eyebrow, JSON-LD block in `<head>` |
-| Opening hours | `index.html`: hero facts and the **Visit** section |
-| Address, phone, email, map link | `index.html`: **Visit** section and JSON-LD |
-| Social links and hashtag | `index.html`: **Visit** section |
-| Your story | `index.html`: **About** section |
-| Products and prices | `index.html`: **Specials** cards |
-| Santa's schedule | `index.html`: **Experiences** |
-| Gift-station surprises | `js/main.js`: `surprises` list. Only promise offers you'll honour. |
-| Text printed on photos | `js/photobooth.js`: `CONFIG` at the top |
+| Booth name (logo) | `index.html`: `.logo__name` |
+| Market, stall and dates | `index.html`: footer |
+| Text printed on every strip | `js/booth.js`: `CONFIG` at the top |
+| Title and description | `index.html` `<head>` |
 | Domain, canonical URL, share image | `index.html` `<head>`, plus `robots.txt` and `sitemap.xml` |
 | Share preview image | Add `assets/og-image.jpg` (1200×630), then uncomment the `og:image` tags |
 
-## Gallery photos
+## Frames
 
-The gallery currently shows illustrations in `assets/gallery/*.svg`. To use real photos:
+Frames are drawn in code (no image files) in `js/booth.js`, in the `THEMES` list. Each theme has:
 
-1. Export each photo at **1600 px wide** as **WebP or JPEG (about 80% quality)**. Aim for under 300 KB each.
-2. Put them in `assets/gallery/`.
-3. In `index.html`, change the `src` and `data-full` paths, the `width`/`height` values and the `alt` text, which should describe what's in the photo.
-4. Use only photos you took or have permission to use. Get consent before publishing photos where people's faces are recognisable.
+- `name` and `sign` (the text on the booth and menu),
+- `booth` colours for the illustration on the home page,
+- `bg`, `mat`, `front` and `over` functions that draw the background, the photo borders, the decorations on top of each photo and the extras (snow, lights, gifts).
 
-## The photo booth
+To add a frame, copy one entry and change its colours and decorations. The strip is 1080×1350 with two 920×520 photo slots.
 
-- The camera starts only when the visitor taps **Start camera**. It stops when they tap **Stop**, scroll away or switch tabs.
-- The photo is composed on a `<canvas>` (frame, stickers, booth name and hashtag) and saved as a JPEG on the device.
-- On phones, **Save / Share** opens the system share sheet. On iPhone, that's the easiest way to save straight to Photos.
-- If the camera is blocked or missing, visitors can pick a photo from their gallery. It's still processed only on their device.
-- Inside the Instagram, Facebook and TikTok in-app browsers, the camera is often blocked, so the page shows a hint to open it in Safari or Chrome. At the booth, use a **QR code** sign: QR codes open the phone's normal browser.
+## Privacy and the camera
+
+- The camera starts only on the **Take photos** page. It stops after the second photo, when the visitor leaves the page or switches tabs.
+- Photos are composed on a `<canvas>` and saved as a JPEG on the device. Nothing is uploaded.
+- On iPhone, **Share → Save Image** puts the strip straight into Photos. The page shows this hint on iOS.
+- The Instagram, Facebook and TikTok in-app browsers often block the camera, so the menu shows a hint to open the page in the normal browser. At the booth, use a **QR code** sign: QR codes open the phone's normal browser.
 
 ## Hosting (free options)
 
@@ -56,26 +55,23 @@ Any static host works and gives you HTTPS, which the camera needs:
 - **Netlify** or **Cloudflare Pages**: drag-and-drop the folder or connect a Git repo.
 - **GitHub Pages**: push the repo, then turn on Pages in the repository settings.
 
-## Privacy and licensing notes
+## Licensing
 
-- The site uses no cookies, trackers or analytics. If you add analytics, prefer a cookie-free option.
-- Fonts (Playfair Display, Inter, Great Vibes) come from Google Fonts under the SIL Open Font License. For maximum privacy you can self-host them. Download the files from [google-webfonts-helper](https://gwfh.mranftl.com/fonts) and replace the Google Fonts `<link>`.
-- The **code** is MIT-licensed (see `LICENSE`). The booth's name, logo, photos and text belong to their owner and are **not** covered by the MIT license.
+- The **Gaegu** font comes from Google Fonts under the SIL Open Font License.
+- The **code** is MIT-licensed (see `LICENSE`). The booth's name, logo and content belong to their owner and are **not** covered by the MIT license.
 
 ## Accessibility
 
-- Snow, flicker and other motion turn off for visitors with **Reduce motion** enabled. Light flicker is slow, well below 3 flashes per second.
-- Includes keyboard navigation, visible focus, a skip link and screen-reader labels for every interactive element.
-- Photo booth stickers can be placed with the keyboard: focus the preview, press Enter to select a sticker, use the arrow keys to move it, +/− to resize and Delete to remove.
+- Motion (snow, floating decorations, twinkling lights) turns off when **Reduce motion** is enabled.
+- Every control works with the keyboard. On the home page, ← and → switch frames.
+- Status messages and the countdown are announced to screen readers.
 
 ## Project structure
 
 ```
-index.html            page markup, SEO meta and structured data
-css/styles.css        all styles (tokens, components, sections, responsive, motion)
-js/snow.js            canvas snowfall
-js/sound.js           Web Audio music and sound effects (off by default)
-js/main.js            loader, navigation, ornaments, gifts, gallery and lightbox
-js/photobooth.js      camera, frames, stickers, capture, save and share
-assets/               favicon and gallery illustrations
+index.html        markup for all four screens, SEO meta
+css/styles.css    all styles
+js/booth.js       frames, routing, camera, upload, countdown, download and share
+js/snow.js        gentle page snowfall
+assets/           favicon
 ```
