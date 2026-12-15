@@ -4,8 +4,9 @@ A small, hand-drawn Christmas **photo booth** that runs entirely in the visitor'
 
 1. **Home**: pick a frame (Snowy Night, Gingerbread, Merry & Bright, Candy Cane, Winter Forest, Northern Lights) and a layout (1, 2, 3 or 4 photos), then tap **Select**.
 2. **Menu**: choose **Take photos** (camera) or **Upload photos** (from the gallery).
-3. **Studio**: press **Capture**. A 3‑2‑1 countdown takes the photos in a row.
-4. **Result**: **Download** the strip, or **Share** it on phones.
+3. **Studio**: press **Capture**. A countdown (3, 5 or 10 seconds) takes the photos in a row. Visitors can zoom (slider or pinch), switch cameras, choose whether photos are mirrored, and turn on countdown beeps.
+4. **Decorate**: pick a filter (B&W, Film, Glow, Winter), add stickers (drag to move, pinch or +/− to resize, rotate, remove), write a short message, or tap a photo to retake just that one.
+5. **Result**: **Download** or **Share** the strip, make a boomerang **GIF**, or go back and **Edit**.
 
 - No build step, no frameworks and no dependencies: plain HTML, CSS and JavaScript.
 - No backend and no database. Photos never leave the visitor's device.
@@ -73,7 +74,9 @@ Any static host works and gives you HTTPS, which the camera needs:
 ```
 index.html        markup for all four screens, SEO meta
 css/styles.css    all styles
-js/booth.js       frames, routing, camera, upload, countdown, download and share
+js/booth.js       artwork: frames, layouts, stickers, filters and the strip renderer
+js/app.js         screens, camera, countdown, upload, decorating, download and share
+js/gif.js         small animated-GIF encoder (no libraries)
 js/snow.js        gentle page snowfall
 assets/           favicon
 ```

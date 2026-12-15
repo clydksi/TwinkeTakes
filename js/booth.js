@@ -531,40 +531,208 @@
     return p;
   }
 
+  /* ================= filters ================= */
+
+  var FILTERS = [
+    { id: 'none', name: 'Original' },
+    { id: 'bw', name: 'B&W', sat: 0, mul: [1, 1, 1], add: [0, 0, 0], con: 1.15 },
+    { id: 'film', name: 'Film', sat: 1.08, mul: [1.06, 1, 0.86], add: [16, 8, 2], con: 0.94 },
+    { id: 'glow', name: 'Glow', sat: 1.18, mul: [1, 1, 1], add: [30, 24, 30], con: 0.86 },
+    { id: 'winter', name: 'Winter', sat: 0.8, mul: [0.92, 0.99, 1.08], add: [0, 6, 20], con: 1.03 }
+  ];
+
+  function filterById(id) {
+    for (var i = 0; i < FILTERS.length; i++) if (FILTERS[i].id === id) return FILTERS[i];
+    return FILTERS[0];
+  }
+
+  // Colour changes done pixel by pixel, so they look the same in every browser.
+  function filterData(d, f) {
+    if (!f || f.id === 'none') return;
+    var sat = f.sat, con = f.con, m = f.mul, a = f.add;
+    for (var i = 0; i < d.length; i += 4) {
+      var r = d[i], g = d[i + 1], b = d[i + 2];
+      var l = 0.299 * r + 0.587 * g + 0.114 * b;
+      r = (l + (r - l) * sat) * m[0] + a[0];
+      g = (l + (g - l) * sat) * m[1] + a[1];
+      b = (l + (b - l) * sat) * m[2] + a[2];
+      d[i] = (r - 128) * con + 128;
+      d[i + 1] = (g - 128) * con + 128;
+      d[i + 2] = (b - 128) * con + 128;
+    }
+  }
+
+  // Filtered copy of a photo, cached on the photo so it is made only once per filter.
+  function filtered(src, id) {
+    if (!id || id === 'none') return src;
+    if (src._cwbF && src._cwbF.id === id) return src._cwbF.c;
+    var c = document.createElement('canvas');
+    c.width = src.width; c.height = src.height;
+    var cx = c.getContext('2d');
+    cx.drawImage(src, 0, 0);
+    var img = cx.getImageData(0, 0, c.width, c.height);
+    filterData(img.data, filterById(id));
+    cx.putImageData(img, 0, 0);
+    src._cwbF = { id: id, c: c };
+    return c;
+  }
+
+  /* ================= stickers ================= */
+
+  var STICKERS = [
+    { id: 'hat', name: 'Santa hat' },
+    { id: 'beard', name: 'Santa beard' },
+    { id: 'antlers', name: 'Antlers' },
+    { id: 'nose', name: 'Red nose' },
+    { id: 'star', name: 'Star' },
+    { id: 'flake', name: 'Snowflake' },
+    { id: 'gift', name: 'Gift' },
+    { id: 'holly', name: 'Holly' },
+    { id: 'ornament', name: 'Ornament' },
+    { id: 'cane', name: 'Candy cane' }
+  ];
+
+  function outlined(ctx, pts, color, lw, rnd) {
+    sketch(ctx, pts, { stroke: INK, lw: lw + 7, rnd: rnd, closed: false, amp: 1.5 });
+    sketch(ctx, pts, { stroke: color, lw: lw, rnd: rnd, closed: false, amp: 1 });
+  }
+
+  // Each sticker is drawn around (0, 0) and is about 200 px across at size 1.
+  var STICKER_ART = {
+    hat: function (ctx, rnd) {
+      sketch(ctx, polyPts([[-82, 34], [72, 34], [96, -78]], 22), { fill: '#c8423a', rnd: rnd, lw: 4 });
+      sketch(ctx, rrPts(-92, 20, 184, 36, 17, 22), { fill: '#ffffff', rnd: rnd, lw: 4 });
+      sketch(ctx, ellPts(98, -82, 19, 19, 10), { fill: '#ffffff', rnd: rnd, lw: 3.5 });
+    },
+    beard: function (ctx, rnd) {
+      var pts = [];
+      for (var k = 0; k <= 18; k++) {
+        var a = Math.PI * k / 18, rr = 80 + (k % 2 ? -9 : 5);
+        pts.push([Math.cos(a) * rr * 1.08, 4 + Math.sin(a) * rr]);
+      }
+      sketch(ctx, pts, { fill: '#ffffff', rnd: rnd, lw: 4 });
+      sketch(ctx, ellPts(0, 22, 17, 8, 10), { fill: '#8a3b33', rnd: rnd, lw: 3, amp: 1 });
+      sketch(ctx, ellPts(-32, -4, 36, 15), { fill: '#ffffff', rnd: rnd, lw: 3.5 });
+      sketch(ctx, ellPts(32, -4, 36, 15), { fill: '#ffffff', rnd: rnd, lw: 3.5 });
+    },
+    antlers: function (ctx, rnd) {
+      [-1, 1].forEach(function (d) {
+        outlined(ctx, linePts([[d * 28, 64], [d * 62, -8], [d * 80, -82]], 18), '#8b5a2b', 15, rnd);
+        outlined(ctx, linePts([[d * 60, -4], [d * 102, -26]], 14), '#8b5a2b', 12, rnd);
+        outlined(ctx, linePts([[d * 74, -54], [d * 44, -88]], 14), '#8b5a2b', 11, rnd);
+      });
+    },
+    nose: function (ctx, rnd) {
+      sketch(ctx, ellPts(0, 0, 38, 35), { fill: '#d6453c', rnd: rnd, lw: 4 });
+      dot(ctx, -13, -12, 9, 'rgba(255,255,255,.8)');
+    },
+    star: function (ctx, rnd) { star(ctx, 0, 0, 88, rnd); },
+    flake: function (ctx) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      [[INK, 16], ['#ffffff', 9]].forEach(function (pass) {
+        ctx.strokeStyle = pass[0];
+        ctx.lineWidth = pass[1];
+        ctx.beginPath();
+        for (var k = 0; k < 6; k++) {
+          var a = k * Math.PI / 3, ca = Math.cos(a), sa = Math.sin(a);
+          ctx.moveTo(0, 0); ctx.lineTo(ca * 84, sa * 84);
+          var bx = ca * 48, by = sa * 48;
+          [-0.7, 0.7].forEach(function (o) {
+            ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(a + o) * 28, by + Math.sin(a + o) * 28);
+          });
+        }
+        ctx.stroke();
+      });
+      ctx.restore();
+    },
+    gift: function (ctx, rnd) { gift(ctx, -62, -38, 124, 92, '#2f7a55', '#e7c25a', rnd); },
+    holly: function (ctx, rnd) { holly(ctx, 0, 10, 2.2, rnd); },
+    ornament: function (ctx, rnd) {
+      sketch(ctx, ellPts(0, -80, 11, 10, 9), { rnd: rnd, lw: 3 });
+      sketch(ctx, polyPts([[-17, -72], [17, -72], [17, -52], [-17, -52]], 8), { fill: '#e7c25a', rnd: rnd, lw: 3.5 });
+      sketch(ctx, ellPts(0, 6, 62, 62), { fill: '#c8423a', rnd: rnd, lw: 4 });
+      sketch(ctx, linePts([[-58, -8], [58, -8]], 15), { stroke: '#e7c25a', lw: 9, rnd: rnd, closed: false, amp: 1 });
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(0, 6, 42, Math.PI * 1.1, Math.PI * 1.42); ctx.stroke();
+      ctx.restore();
+    },
+    cane: function (ctx) { candyCane(ctx, 26, 86, 118, false); }
+  };
+
+  function drawSticker(ctx, st) {
+    var art = STICKER_ART[st.type];
+    if (!art) return;
+    ctx.save();
+    ctx.translate(st.x, st.y);
+    ctx.rotate(st.rot || 0);
+    ctx.scale(st.s, st.s);
+    art(ctx, rng(st.seed || 7));
+    ctx.restore();
+  }
+
   /* ================= render ================= */
 
   function srcSize(src) {
     return { w: src.videoWidth || src.naturalWidth || src.width, h: src.videoHeight || src.naturalHeight || src.height };
   }
 
-  function drawCover(ctx, src, r, mirror) {
+  function drawCover(ctx, src, r) {
     var s0 = srcSize(src);
     if (!s0.w || !s0.h) return false;
     var s = Math.max(r.w / s0.w, r.h / s0.h);
     var dw = s0.w * s, dh = s0.h * s;
-    var dx = r.x + (r.w - dw) / 2, dy = r.y + (r.h - dh) * 0.4; // bias slightly up for faces
-    ctx.save();
-    if (mirror) { ctx.translate((r.x + r.w / 2) * 2, 0); ctx.scale(-1, 1); }
-    ctx.drawImage(src, dx, dy, dw, dh);
-    ctx.restore();
+    ctx.drawImage(src, r.x + (r.w - dw) / 2, r.y + (r.h - dh) * 0.4, dw, dh); // bias slightly up for faces
     return true;
   }
 
+  function drawCredit(ctx, th, rnd, message) {
+    var msg = (message || '').trim();
+    var big = '700 44px ' + HAND, small = '700 ' + (msg ? 24 : 36) + 'px ' + HAND;
+    ctx.textAlign = 'left';
+    if (th.creditBg) {
+      ctx.font = small;
+      var w = ctx.measureText(CONFIG.credit).width;
+      if (msg) { ctx.font = big; w = Math.max(w, ctx.measureText(msg).width); }
+      var top = msg ? H - 108 : H - 80;
+      sketch(ctx, rrPts(28, top, w + 34, msg ? 98 : 60, 26, 24), { fill: th.creditBg, rnd: rnd, lw: 3.5 });
+    }
+    ctx.fillStyle = th.credit;
+    if (msg) { ctx.font = big; ctx.fillText(msg, 44, H - 52); }
+    ctx.font = small;
+    ctx.fillText(CONFIG.credit, 44, msg ? H - 20 : H - 34);
+  }
+
+  function dashed(ctx, fn) {
+    ctx.save();
+    ctx.setLineDash([18, 12]);
+    ctx.lineWidth = 9; ctx.strokeStyle = '#ffffff'; fn(); ctx.stroke();
+    ctx.lineWidth = 4; ctx.strokeStyle = INK; fn(); ctx.stroke();
+    ctx.restore();
+  }
+
+  /*
+   * o: theme, layout, photos[], live (ready-made canvas for the next empty slot), liveIndex,
+   *    filter, stickers[], message, t (seconds, moves snow and lights), sample (home preview),
+   *    highlight (slot index) and selected (sticker index): editing marks, never exported.
+   */
   function render(ctx, o) {
     var th = THEMES[o.theme];
     var rnd = rng(th.seed);
+    var slots = (LAYOUTS[o.layout] || LAYOUTS.two).slots;
     ctx.save();
     th.bg(ctx, rnd, o.t);
     grain(ctx);
-    (LAYOUTS[o.layout] || LAYOUTS.two).slots.forEach(function (r, i) {
+    slots.forEach(function (r, i) {
       th.mat(ctx, r, i, rnd);
       ctx.save();
       rrPath(ctx, r.x, r.y, r.w, r.h, 12);
       ctx.clip();
       var p = o.photos && o.photos[i];
       var drawn = false;
-      if (p) drawn = drawCover(ctx, p, r, false);
-      else if (o.live && i === o.liveIndex) drawn = drawCover(ctx, o.live, r, o.mirror);
+      if (p) drawn = drawCover(ctx, filtered(p, o.filter), r);
+      else if (o.live && i === o.liveIndex) drawn = drawCover(ctx, o.live, r);
       if (!drawn) {
         if (o.sample) sample(ctx, r, i % 2, rng(40 + i), th);
         else {
@@ -581,483 +749,23 @@
     });
     th.over(ctx, rnd, o.t);
     mascot(ctx, W / 2, 92, 48, rnd);
-    ctx.font = '700 36px ' + HAND;
-    ctx.textAlign = 'left';
-    if (th.creditBg) {
-      var tw = ctx.measureText(CONFIG.credit).width;
-      sketch(ctx, rrPts(28, H - 80, tw + 34, 60, 26, 24), { fill: th.creditBg, rnd: rnd, lw: 3.5 });
+    (o.stickers || []).forEach(function (st) { drawSticker(ctx, st); });
+    drawCredit(ctx, th, rnd, o.message);
+
+    if (o.highlight != null && slots[o.highlight]) {
+      var hr = slots[o.highlight];
+      dashed(ctx, function () { rrPath(ctx, hr.x + 6, hr.y + 6, hr.w - 12, hr.h - 12, 14); });
     }
-    ctx.fillStyle = th.credit;
-    ctx.fillText(CONFIG.credit, 44, H - 34);
+    if (o.selected != null && o.stickers && o.stickers[o.selected]) {
+      var st = o.stickers[o.selected];
+      dashed(ctx, function () { ctx.beginPath(); ctx.arc(st.x, st.y, 104 * st.s, 0, Math.PI * 2); });
+    }
     ctx.restore();
   }
 
-  /* ================= app ================= */
-
-  function $(s) { return document.querySelector(s); }
-  var els = {
-    views: document.querySelectorAll('[data-view]'),
-    stage: $('[data-stage]'),
-    preview: $('[data-preview]'),
-    sign: $('[data-sign]'),
-    themeName: $('[data-theme-name]'),
-    themeCount: $('[data-theme-count]'),
-    prev: $('[data-theme-prev]'),
-    next: $('[data-theme-next]'),
-    title: $('[data-title]'),
-    titleText: $('[data-title-text]'),
-    inapp: $('[data-inapp]'),
-    studioTitle: $('[data-studio-title]'),
-    canvas: $('[data-canvas]'),
-    video: $('[data-video]'),
-    badge: $('[data-countdown]'),
-    flash: $('[data-flash]'),
-    status: $('[data-status]'),
-    camControls: $('[data-camera-controls]'),
-    upControls: $('[data-upload-controls]'),
-    capture: $('[data-capture]'),
-    flip: $('[data-flip]'),
-    file: $('[data-file]'),
-    uploadLabel: $('[data-upload-label]'),
-    clear: $('[data-clear]'),
-    resultImg: $('[data-result-img]'),
-    download: $('[data-download]'),
-    share: $('[data-share]'),
-    iosHint: $('[data-ios-hint]'),
-    again: $('[data-again]')
+  window.CWB = {
+    W: W, H: H, CONFIG: CONFIG,
+    THEMES: THEMES, LAYOUTS: LAYOUTS, FILTERS: FILTERS, STICKERS: STICKERS,
+    render: render, filtered: filtered, filterData: filterData, filterById: filterById, drawSticker: drawSticker
   };
-  if (!els.canvas) return;
-  var ctx = els.canvas.getContext('2d');
-
-  var state = {
-    theme: 0,
-    layout: 'two',
-    view: '',
-    mode: 'camera',
-    photos: [null, null],
-    stream: null,
-    facing: 'user',
-    camToken: 0,
-    busy: false,
-    raf: 0,
-    timers: [],
-    t: 0,
-    resultUrl: null,
-    resultBlob: null
-  };
-  try {
-    var saved = parseInt(sessionStorage.getItem('cwb-theme'), 10);
-    if (saved >= 0 && saved < THEMES.length) state.theme = saved;
-    var savedLayout = sessionStorage.getItem('cwb-layout');
-    if (LAYOUTS[savedLayout]) state.layout = savedLayout;
-  } catch (e) { /* storage blocked: fine */ }
-
-  function total() { return LAYOUTS[state.layout].slots.length; }
-  function plural(n) { return n === 1 ? '1 photo' : n + ' photos'; }
-
-  var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat|Messenger|MicroMessenger/i.test(navigator.userAgent);
-
-  /* ---------- theme picker ---------- */
-
-  function applyTheme(animate) {
-    var th = THEMES[state.theme];
-    var root = document.documentElement.style;
-    Object.keys(th.booth).forEach(function (k) { root.setProperty('--b-' + k, th.booth[k]); });
-    els.sign.textContent = th.sign;
-    // squeeze long names so they stay on the sign board
-    if (th.sign.length > 12) {
-      els.sign.setAttribute('textLength', '316');
-      els.sign.setAttribute('lengthAdjust', 'spacingAndGlyphs');
-    } else {
-      els.sign.removeAttribute('textLength');
-    }
-    els.title.textContent = th.sign;
-    if (th.sign.length > 11) {
-      els.title.setAttribute('textLength', '580');
-      els.title.setAttribute('lengthAdjust', 'spacingAndGlyphs');
-    } else {
-      els.title.removeAttribute('textLength');
-    }
-    els.titleText.textContent = th.name;
-    els.themeName.textContent = th.name;
-    els.themeCount.textContent = (state.theme + 1) + ' / ' + THEMES.length;
-    drawPreview();
-    if (animate) {
-      els.stage.classList.remove('is-switching');
-      void els.stage.offsetWidth;
-      els.stage.classList.add('is-switching');
-    }
-    try { sessionStorage.setItem('cwb-theme', String(state.theme)); } catch (e) { /* ignore */ }
-  }
-
-  function drawPreview() {
-    var c = els.preview, pctx = c.getContext('2d');
-    pctx.setTransform(c.width / W, 0, 0, c.height / H, 0, 0);
-    render(pctx, { theme: state.theme, layout: state.layout, sample: true, t: 3 });
-  }
-
-  /* ---------- layout picker ---------- */
-
-  var layoutInputs = document.querySelectorAll('input[name="layout"]');
-  function syncLayout() {
-    layoutInputs.forEach(function (inp) {
-      inp.checked = inp.value === state.layout;
-      inp.parentNode.classList.toggle('is-on', inp.checked);
-    });
-  }
-  layoutInputs.forEach(function (inp) {
-    inp.addEventListener('change', function () {
-      if (!inp.checked || !LAYOUTS[inp.value]) return;
-      state.layout = inp.value;
-      try { sessionStorage.setItem('cwb-layout', state.layout); } catch (e) { /* ignore */ }
-      syncLayout();
-      applyTheme(true);
-    });
-  });
-  syncLayout();
-
-  function step(d) {
-    state.theme = (state.theme + d + THEMES.length) % THEMES.length;
-    applyTheme(true);
-  }
-  els.prev.addEventListener('click', function () { step(-1); });
-  els.next.addEventListener('click', function () { step(1); });
-
-  var swipeX = null;
-  els.stage.addEventListener('pointerdown', function (e) { swipeX = e.clientX; });
-  els.stage.addEventListener('pointerup', function (e) {
-    if (swipeX === null) return;
-    var dx = e.clientX - swipeX;
-    swipeX = null;
-    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (state.view !== 'home' || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.target && e.target.tagName === 'INPUT') return; // arrows move between layouts there
-    if (e.key === 'ArrowLeft') step(-1);
-    else if (e.key === 'ArrowRight') step(1);
-  });
-
-  /* ---------- router ---------- */
-
-  function route() {
-    var h = location.hash.replace(/^#\/?/, '');
-    var view = 'home';
-    if (h === 'menu') view = 'menu';
-    else if (h === 'camera' || h === 'upload') view = 'studio';
-    else if (h === 'result') {
-      if (!state.resultUrl) { location.replace('#/menu'); return; }
-      view = 'result';
-    }
-
-    var first = !state.view;
-    if (view !== 'studio') leaveStudio();
-    state.view = view;
-
-    for (var i = 0; i < els.views.length; i++) {
-      els.views[i].hidden = els.views[i].getAttribute('data-view') !== view;
-    }
-    if (view === 'studio') enterStudio(h);
-    if (view === 'menu') els.inapp.hidden = !inApp;
-
-    window.scrollTo(0, 0);
-    if (!first) {
-      var heading = document.querySelector('[data-view="' + view + '"] h1');
-      if (heading) heading.focus({ preventScroll: true });
-    }
-  }
-
-  document.querySelectorAll('[data-view] h1').forEach(function (h) {
-    h.setAttribute('tabindex', '-1');
-    h.style.outline = 'none';
-  });
-
-  /* ---------- studio ---------- */
-
-  function nextIndex() { return state.photos.indexOf(null); }
-  function filled() { return state.photos.filter(Boolean).length; }
-
-  function setStatus(text, isError) {
-    els.status.textContent = text || '';
-    els.status.classList.toggle('is-error', !!isError);
-  }
-
-  function setStatusWithLink(text, linkText, href) {
-    setStatus(text + ' ', true);
-    var a = document.createElement('a');
-    a.href = href;
-    a.textContent = linkText;
-    els.status.appendChild(a);
-  }
-
-  function enterStudio(mode) {
-    stopCamera();
-    clearTimers();
-    state.mode = mode;
-    state.photos = [];
-    for (var n = 0; n < total(); n++) state.photos.push(null);
-    state.busy = false;
-    var isCam = mode === 'camera';
-    els.camControls.hidden = !isCam;
-    els.upControls.hidden = isCam;
-    els.studioTitle.textContent = isCam ? 'Take photos' : 'Upload photos';
-    els.clear.hidden = true;
-    els.uploadLabel.textContent = 'Upload photo';
-    els.capture.disabled = true;
-    els.flip.hidden = true;
-    els.badge.hidden = true;
-    draw();
-    if (isCam) startCamera();
-    else setStatus('Choose ' + plural(total()) + ' from your device.');
-  }
-
-  function leaveStudio() {
-    stopCamera();
-    clearTimers();
-    state.busy = false;
-    els.badge.hidden = true;
-  }
-
-  function draw() {
-    render(ctx, {
-      theme: state.theme,
-      layout: state.layout,
-      photos: state.photos,
-      live: state.stream ? els.video : null,
-      liveIndex: nextIndex(),
-      mirror: state.facing === 'user',
-      t: reduceMotion.matches ? 0 : state.t
-    });
-    els.canvas.setAttribute('aria-label', 'Your ' + THEMES[state.theme].name + ' photo strip, ' + filled() + ' of ' + plural(total()) + ' added');
-  }
-
-  function loop(now) {
-    state.t = now / 1000;
-    draw();
-    state.raf = requestAnimationFrame(loop);
-  }
-
-  function startCamera() {
-    if (!window.isSecureContext) {
-      setStatusWithLink('The camera only works on a secure (https) page.', 'Upload photos instead', '#/upload');
-      return;
-    }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setStatusWithLink('This browser can’t open the camera.', 'Upload photos instead', '#/upload');
-      return;
-    }
-    setStatus('Asking for your camera…');
-    var token = ++state.camToken;
-    navigator.mediaDevices.getUserMedia({
-      video: { facingMode: state.facing, width: { ideal: 1280 }, height: { ideal: 720 } },
-      audio: false
-    }).then(function (stream) {
-      if (token !== state.camToken || state.view !== 'studio') {
-        stream.getTracks().forEach(function (t) { t.stop(); });
-        return null;
-      }
-      state.stream = stream;
-      els.video.srcObject = stream;
-      return els.video.play();
-    }).then(function () {
-      if (token !== state.camToken || !state.stream) return;
-      els.capture.disabled = false;
-      setStatus((total() > 1 ? 'Photo ' + (nextIndex() + 1) + ' of ' + total() + '. ' : '') + 'Press Capture when you’re ready!');
-      updateFlip();
-      cancelAnimationFrame(state.raf);
-      state.raf = requestAnimationFrame(loop);
-    }).catch(function (err) {
-      if (token !== state.camToken) return;
-      stopCamera();
-      var name = err && err.name;
-      var msg = 'We couldn’t start the camera.';
-      if (name === 'NotAllowedError' || name === 'SecurityError') msg = 'Camera access was blocked. Allow it in your browser settings and reload, or';
-      else if (name === 'NotFoundError' || name === 'OverconstrainedError') msg = 'We couldn’t find a camera on this device.';
-      else if (name === 'NotReadableError') msg = 'Your camera is busy in another app. Close it and try again, or';
-      setStatusWithLink(msg, /\.$/.test(msg) ? 'Upload photos instead' : 'upload photos instead', '#/upload');
-    });
-  }
-
-  function stopCamera() {
-    state.camToken++;
-    cancelAnimationFrame(state.raf);
-    if (state.stream) state.stream.getTracks().forEach(function (t) { t.stop(); });
-    state.stream = null;
-    els.video.srcObject = null;
-  }
-
-  function updateFlip() {
-    if (!navigator.mediaDevices.enumerateDevices) return;
-    navigator.mediaDevices.enumerateDevices().then(function (list) {
-      var cams = list.filter(function (d) { return d.kind === 'videoinput'; });
-      els.flip.hidden = cams.length < 2;
-    }).catch(function () {});
-  }
-
-  function schedule(fn, ms) { state.timers.push(setTimeout(fn, ms)); }
-  function clearTimers() { state.timers.forEach(clearTimeout); state.timers = []; }
-
-  function countdown(n, done) {
-    if (n === 0) { els.badge.hidden = true; done(); return; }
-    els.badge.hidden = false;
-    els.badge.textContent = n;
-    els.badge.style.animation = 'none';
-    void els.badge.offsetWidth;
-    els.badge.style.animation = '';
-    schedule(function () { countdown(n - 1, done); }, 1000);
-  }
-
-  function shootNext() {
-    var i = nextIndex();
-    if (i < 0) { finish(); return; }
-    setStatus((total() > 1 ? 'Photo ' + (i + 1) + ' of ' + total() + '. ' : '') + 'Smile!');
-    countdown(3, function () {
-      if (!state.stream) return;
-      snap(i);
-      if (nextIndex() >= 0) schedule(shootNext, 1100);
-      else schedule(finish, 700);
-    });
-  }
-
-  function snap(i) {
-    var v = els.video, vw = v.videoWidth, vh = v.videoHeight;
-    if (!vw || !vh) return;
-    var scale = Math.min(1, 1600 / Math.max(vw, vh));
-    var c = document.createElement('canvas');
-    c.width = Math.round(vw * scale);
-    c.height = Math.round(vh * scale);
-    var cctx = c.getContext('2d');
-    if (state.facing === 'user') { cctx.translate(c.width, 0); cctx.scale(-1, 1); }
-    cctx.drawImage(v, 0, 0, c.width, c.height);
-    state.photos[i] = c;
-    els.flash.classList.remove('is-on');
-    void els.flash.offsetWidth;
-    els.flash.classList.add('is-on');
-  }
-
-  els.capture.addEventListener('click', function () {
-    if (state.busy || !state.stream) return;
-    state.busy = true;
-    els.capture.disabled = true;
-    els.flip.disabled = true;
-    shootNext();
-  });
-
-  els.flip.addEventListener('click', function () {
-    if (state.busy) return;
-    state.facing = state.facing === 'user' ? 'environment' : 'user';
-    stopCamera();
-    startCamera();
-  });
-
-  /* ---------- upload ---------- */
-
-  function loadImage(file) {
-    return new Promise(function (resolve, reject) {
-      var url = URL.createObjectURL(file);
-      var img = new Image();
-      img.onload = function () {
-        var scale = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
-        var c = document.createElement('canvas');
-        c.width = Math.round(img.naturalWidth * scale);
-        c.height = Math.round(img.naturalHeight * scale);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url);
-        resolve(c);
-      };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('bad image')); };
-      img.src = url;
-    });
-  }
-
-  els.file.addEventListener('change', function () {
-    var files = Array.prototype.slice.call(els.file.files || []).filter(function (f) { return /^image\//.test(f.type); });
-    els.file.value = '';
-    if (!files.length) return;
-    files = files.slice(0, state.photos.length - filled());
-    setStatus('Adding your photo…');
-    files.reduce(function (p, f) {
-      return p.then(function () {
-        return loadImage(f).then(function (c) {
-          var i = nextIndex();
-          if (i >= 0) state.photos[i] = c;
-          draw();
-        });
-      });
-    }, Promise.resolve()).then(function () {
-      els.clear.hidden = filled() === 0;
-      if (nextIndex() < 0) {
-        setStatus('Looking good! Making your strip…');
-        schedule(finish, 600);
-      } else {
-        els.uploadLabel.textContent = 'Upload photo ' + (nextIndex() + 1);
-        setStatus('Now choose photo ' + (nextIndex() + 1) + ' of ' + total() + '.');
-      }
-    }).catch(function () {
-      setStatus('That file couldn’t be opened. Try a JPG or PNG photo.', true);
-    });
-  });
-
-  els.clear.addEventListener('click', function () { enterStudio('upload'); });
-
-  /* ---------- result ---------- */
-
-  function finish() {
-    var t = reduceMotion.matches ? 0 : state.t;
-    var out = document.createElement('canvas');
-    out.width = W; out.height = H;
-    render(out.getContext('2d'), { theme: state.theme, layout: state.layout, photos: state.photos, t: t });
-    stopCamera();
-    state.busy = false;
-    els.flip.disabled = false;
-    setStatus('Developing your strip…');
-    out.toBlob(function (blob) {
-      if (!blob) { setStatus('Sorry, something went wrong making your strip. Please try again.', true); return; }
-      if (state.resultUrl) URL.revokeObjectURL(state.resultUrl);
-      state.resultBlob = blob;
-      state.resultUrl = URL.createObjectURL(blob);
-      var d = new Date();
-      var pad = function (n) { return String(n).padStart(2, '0'); };
-      var name = CONFIG.fileName + '-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + '.jpg';
-      els.resultImg.src = state.resultUrl;
-      els.download.href = state.resultUrl;
-      els.download.setAttribute('download', name);
-      els.again.setAttribute('href', '#/' + state.mode);
-      state.file = null;
-      try { state.file = new File([blob], name, { type: 'image/jpeg' }); } catch (e) { /* old browser */ }
-      els.share.hidden = !(state.file && navigator.canShare && navigator.canShare({ files: [state.file] }));
-      els.iosHint.hidden = !isIOS;
-      location.hash = '#/result';
-    }, 'image/jpeg', 0.92);
-  }
-
-  els.share.addEventListener('click', function () {
-    if (!state.file) return;
-    navigator.share({ files: [state.file], title: 'My Christmas photo strip' }).catch(function () { /* cancelled */ });
-  });
-
-  /* ---------- lifecycle ---------- */
-
-  document.addEventListener('visibilitychange', function () {
-    if (state.view !== 'studio' || state.mode !== 'camera') return;
-    if (document.hidden) {
-      leaveStudio();
-      els.capture.disabled = true;
-    } else if (nextIndex() >= 0) {
-      els.flip.disabled = false;
-      startCamera();
-    }
-  });
-  window.addEventListener('pagehide', stopCamera);
-  window.addEventListener('hashchange', route);
-
-  applyTheme(false);
-  route();
-  if (document.fonts && document.fonts.load) {
-    document.fonts.load('700 36px Gaegu').then(function () {
-      drawPreview();
-      if (state.view === 'studio' && !state.stream) draw();
-    }).catch(function () {});
-  }
 })();
