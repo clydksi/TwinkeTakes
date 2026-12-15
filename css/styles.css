@@ -308,6 +308,7 @@ label.btn:focus-within { outline: 3px solid var(--red); outline-offset: 3px; }
 
 .frame__canvas { touch-action: pan-y; }
 .frame__canvas.is-editing { touch-action: none; cursor: grab; }
+body[data-phase="shoot"] .frame__canvas { cursor: pointer; }
 
 .studio { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; }
 .studio__side { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(470px, 92vw); }
@@ -379,6 +380,8 @@ label.btn:focus-within { outline: 3px solid var(--red); outline-offset: 3px; }
 }
 .text-input:focus { outline: 3px solid var(--red); outline-offset: 2px; }
 .text-input::placeholder { color: #a9b2b7; opacity: 1; }
+.text-input--sm { min-height: 40px; font-size: 1.2rem; flex: 1; min-width: 150px; }
+.bubble-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 /* ---------- coffee corner ---------- */
 .coffee {

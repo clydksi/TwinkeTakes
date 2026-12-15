@@ -480,6 +480,135 @@
         star(ctx, i ? r.x + 18 : r.x + r.w - 18, i ? r.y + r.h - 18 : r.y + 18, 26, rnd);
       },
       over: function (ctx, rnd, t) { flakes(ctx, t, '#ffffff', 28, 13); }
+    },
+    {
+      id: 'parol', name: 'Parol', sign: 'PAROL', seed: 89, empty: '#efe0f0',
+      credit: '#fff4e4',
+      booth: { main: '#f2b134', dark: '#c98a12', top: '#f7cf72', sign: '#fff6df', curtain: '#5b1f63', letter: '#c8423a', orn: '#c8423a' },
+      bg: function (ctx, rnd) {
+        var g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#24133d'); g.addColorStop(1, '#4b2160');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        for (var k = 0; k < 80; k++) dot(ctx, rnd() * W, rnd() * H, 1.4 + rnd() * 2.4, 'rgba(255,236,190,.7)');
+        // capiz-shell dots along the edge
+        rrPts(34, 34, W - 68, H - 68, 30, 52).forEach(function (p, k) {
+          dot(ctx, p[0], p[1], 7, ['#f2b134', '#ffffff', '#c8423a', '#ffffff'][k % 4]);
+        });
+      },
+      mat: function (ctx, r, i, rnd) {
+        sketch(ctx, rrPts(r.x - 16, r.y - 16, r.w + 32, r.h + 32, 22), { fill: '#fff6df', rnd: rnd, lw: 4 });
+      },
+      front: function (ctx, r, i, rnd) {
+        sketch(ctx, rrPts(r.x, r.y, r.w, r.h, 12), { rnd: rnd, lw: 3 });
+        star(ctx, i % 2 ? r.x + 20 : r.x + r.w - 20, i % 2 ? r.y + r.h - 20 : r.y + 20, 24, rnd);
+      },
+      over: function (ctx, rnd, t) {
+        var glow = 0.6 + 0.4 * Math.sin(t * 2.4);
+        sketch(ctx, linePts([[-20, 30], [W / 2 - 80, 58], [W / 2 + 80, 58], [W + 20, 30]], 30), { lw: 3, rnd: rnd, closed: false, amp: 1 });
+        parol(ctx, 150, 92, 54, '#c8423a', '#f2b134', rnd, glow);
+        parol(ctx, W - 150, 92, 54, '#2f7a55', '#f2b134', rnd, 1.6 - glow);
+        var bulbs = ['#f2b134', '#ff7a8a', '#7fd3f0', '#fff4e4'];
+        var pts = [];
+        for (var x = W - 520; x <= W + 20; x += 40) pts.push([x, H - 64 + Math.sin(x / 70) * 14]);
+        sketch(ctx, pts, { lw: 2.5, rnd: rnd, closed: false, amp: 1, stroke: '#e8d7f0' });
+        pts.forEach(function (p, k) {
+          ctx.save();
+          ctx.globalAlpha = 0.6 + 0.4 * Math.sin(t * 3 + k * 1.3);
+          sketch(ctx, ellPts(p[0], p[1] + 14, 8, 12, 10), { fill: bulbs[k % 4], rnd: rnd, lw: 2.5, amp: 1 });
+          ctx.restore();
+        });
+      }
+    },
+    {
+      id: 'simbang', name: 'Simbang Gabi', sign: 'SIMBANG GABI', seed: 97, empty: '#e3e3f2',
+      credit: '#fff4e4',
+      booth: { main: '#5566a8', dark: '#36457f', top: '#8796cc', sign: '#f3ecdd', curtain: '#1c2347', letter: '#d98a3a', orn: '#e7c25a' },
+      bg: function (ctx, rnd) {
+        var g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#0e1838'); g.addColorStop(0.6, '#33407e'); g.addColorStop(1, '#c9718a');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        for (var k = 0; k < 90; k++) {
+          var y = rnd() * H * 0.75;
+          dot(ctx, rnd() * W, y, 1.2 + rnd() * 2.4, 'rgba(255,255,255,' + (0.85 - y / H) + ')');
+        }
+        // crescent moon
+        sketch(ctx, ellPts(960, 78, 42, 42), { fill: '#f6ecc9', rnd: rnd, lw: 3.5 });
+        ctx.fillStyle = '#101b3d';
+        ctx.beginPath(); ctx.arc(978, 66, 38, 0, Math.PI * 2); ctx.fill();
+      },
+      mat: function (ctx, r, i, rnd) {
+        sketch(ctx, rrPts(r.x - 16, r.y - 16, r.w + 32, r.h + 32, 22), { fill: '#f3ecdd', rnd: rnd, lw: 4 });
+      },
+      front: function (ctx, r, i, rnd) {
+        sketch(ctx, rrPts(r.x, r.y, r.w, r.h, 12), { rnd: rnd, lw: 3 });
+        star(ctx, i % 2 ? r.x + 20 : r.x + r.w - 20, i % 2 ? r.y + r.h - 20 : r.y + 20, 22, rnd);
+      },
+      over: function (ctx, rnd, t) {
+        // dark hills so the credit stays readable
+        sketch(ctx, wavePts(H - 70, 12, 140, 0.6).concat([[W + 30, H + 30], [-30, H + 30]]), { fill: '#1d2552', rnd: rnd, lw: 4 });
+        // a little church at dawn
+        var cx = W - 190, base = H - 58;
+        sketch(ctx, polyPts([[cx - 110, base], [cx - 110, base - 80], [cx - 30, base - 80], [cx - 30, base]], 14), { fill: '#f3ecdd', rnd: rnd, lw: 3.5 });
+        sketch(ctx, polyPts([[cx - 120, base - 78], [cx - 70, base - 118], [cx - 20, base - 78]], 12), { fill: '#c8423a', rnd: rnd, lw: 3.5 });
+        sketch(ctx, polyPts([[cx - 30, base], [cx - 30, base - 150], [cx + 30, base - 150], [cx + 30, base]], 14), { fill: '#f7f1e4', rnd: rnd, lw: 3.5 });
+        sketch(ctx, polyPts([[cx - 38, base - 148], [cx, base - 196], [cx + 38, base - 148]], 12), { fill: '#c8423a', rnd: rnd, lw: 3.5 });
+        sketch(ctx, linePts([[cx, base - 196], [cx, base - 228]], 8), { lw: 4, rnd: rnd, closed: false, amp: 0.5 });
+        sketch(ctx, linePts([[cx - 12, base - 216], [cx + 12, base - 216]], 8), { lw: 4, rnd: rnd, closed: false, amp: 0.5 });
+        var lit = 0.75 + 0.25 * Math.sin(t * 2);
+        ctx.save(); ctx.globalAlpha = lit;
+        sketch(ctx, domePts(cx - 70, base, 18, 34), { fill: '#f2b134', rnd: rnd, lw: 3 });
+        sketch(ctx, domePts(cx, base - 92, 11, 20), { fill: '#f2b134', rnd: rnd, lw: 2.5 });
+        ctx.restore();
+        parol(ctx, cx + 92, base - 150, 26, '#f2b134', '#c8423a', rnd, lit);
+        sketch(ctx, linePts([[cx + 30, base - 150], [cx + 66, base - 150]], 8), { lw: 2.5, rnd: rnd, closed: false, amp: 0.5 });
+      }
+    },
+    {
+      id: 'noche', name: 'Noche Buena', sign: 'NOCHE BUENA', seed: 103, empty: '#f6e6cf',
+      credit: INK, creditBg: '#fff8ee',
+      booth: { main: '#e0a15e', dark: '#b26e2c', top: '#f0c48e', sign: '#fff3e2', curtain: '#8a2b20', letter: '#2f7a55', orn: '#c8423a' },
+      bg: function (ctx, rnd) {
+        // banig: a woven mat pattern
+        ctx.fillStyle = '#e8c48f'; ctx.fillRect(0, 0, W, H);
+        var cols = ['rgba(200,66,58,.55)', 'rgba(47,122,85,.5)', 'rgba(231,194,90,.65)', 'rgba(160,99,47,.35)'];
+        for (var y = 0; y < H; y += 60) {
+          for (var x = 0; x < W; x += 60) {
+            var k = ((x / 60) + (y / 60)) % 4;
+            ctx.fillStyle = cols[k];
+            if ((x / 60 + y / 60) % 2) ctx.fillRect(x + 6, y + 22, 48, 16);
+            else ctx.fillRect(x + 22, y + 6, 16, 48);
+          }
+        }
+        sketch(ctx, rrPts(26, 26, W - 52, H - 52, 34, 40), { stroke: '#fff8ee', lw: 10, rnd: rnd, amp: 4 });
+      },
+      mat: function (ctx, r, i, rnd) {
+        sketch(ctx, rrPts(r.x - 18, r.y - 18, r.w + 36, r.h + 36, 24), { fill: '#fff8ee', rnd: rnd, lw: 4 });
+      },
+      front: function (ctx, r, i, rnd) {
+        sketch(ctx, rrPts(r.x, r.y, r.w, r.h, 12), { rnd: rnd, lw: 3 });
+        holly(ctx, i % 2 ? r.x + 6 : r.x + r.w - 6, r.y + (i % 2 ? r.h - 2 : 4), 1, rnd);
+      },
+      over: function (ctx, rnd) {
+        // bibingka on a banana leaf
+        var bx = W - 300, by = H - 62;
+        sketch(ctx, ellPts(bx, by + 8, 92, 30), { fill: '#4f9a4a', rnd: rnd, lw: 3.5 });
+        sketch(ctx, linePts([[bx - 84, by + 8], [bx + 84, by + 8]], 16), { stroke: '#2f6f3a', lw: 3, rnd: rnd, closed: false, amp: 1 });
+        sketch(ctx, ellPts(bx, by - 2, 66, 24), { fill: '#f0c060', rnd: rnd, lw: 3.5 });
+        for (var k = 0; k < 6; k++) dot(ctx, bx - 40 + rnd() * 80, by - 10 + rnd() * 14, 5 + rnd() * 3, '#b9772f');
+        sketch(ctx, ellPts(bx + 12, by - 6, 18, 8, 10), { fill: '#fff6df', rnd: rnd, lw: 2.5, amp: 1 });
+        // queso de bola
+        var qx = W - 132, qy = H - 82;
+        sketch(ctx, ellPts(qx, qy, 58, 56), { fill: '#d6453c', rnd: rnd, lw: 4 });
+        sketch(ctx, polyPts([[qx, qy], [qx + 50, qy - 30], [qx + 58, qy + 6]], 10), { fill: '#f6d36b', rnd: rnd, lw: 3.5 });
+        dot(ctx, qx - 22, qy - 24, 9, 'rgba(255,255,255,.55)');
+        // tsokolate cup
+        var tx = W - 440, ty = H - 70;
+        sketch(ctx, polyPts([[tx - 34, ty - 30], [tx + 34, ty - 30], [tx + 26, ty + 26], [tx - 26, ty + 26]], 12), { fill: '#fff8ee', rnd: rnd, lw: 3.5 });
+        sketch(ctx, ellPts(tx, ty - 30, 34, 9, 12), { fill: '#6b3a1e', rnd: rnd, lw: 3 });
+        sketch(ctx, linePts([[tx - 10, ty - 50], [tx - 4, ty - 66], [tx - 10, ty - 80]], 10), { stroke: 'rgba(255,255,255,.8)', lw: 4, rnd: rnd, closed: false, amp: 1 });
+        sketch(ctx, linePts([[tx + 10, ty - 48], [tx + 16, ty - 62], [tx + 10, ty - 76]], 10), { stroke: 'rgba(255,255,255,.8)', lw: 4, rnd: rnd, closed: false, amp: 1 });
+        [[150, 70], [300, 54], [W - 300, 54], [W - 150, 70]].forEach(function (p) { star(ctx, p[0], p[1], 22, rnd); });
+      }
     }
   ];
 
@@ -523,6 +652,33 @@
       p.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
     }
     sketch(ctx, polyPts(p, 8), { fill: '#e7c25a', rnd: rnd, lw: 3, amp: 1.5 });
+  }
+
+  // Parol: the Filipino Christmas star lantern, with a ring and two paper tails.
+  function parol(ctx, cx, cy, r, color, trim, rnd, glow) {
+    if (glow) {
+      var g = ctx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * 1.7);
+      g.addColorStop(0, 'rgba(255,214,120,' + (0.55 * glow) + ')');
+      g.addColorStop(1, 'rgba(255,214,120,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(cx, cy, r * 1.7, 0, Math.PI * 2); ctx.fill();
+    }
+    [-1, 1].forEach(function (d) {
+      var tail = [];
+      for (var k = 0; k <= 8; k++) tail.push([cx + d * (r * 0.22 + Math.sin(k * 0.9) * r * 0.08), cy + r * 0.55 + k * r * 0.14]);
+      sketch(ctx, tail, { stroke: INK, lw: r * 0.13 + 5, rnd: rnd, closed: false, amp: 1 });
+      sketch(ctx, tail, { stroke: d < 0 ? trim : color, lw: r * 0.13, rnd: rnd, closed: false, amp: 1 });
+    });
+    sketch(ctx, ellPts(cx, cy, r, r, 26), { stroke: INK, lw: r * 0.16 + 5, rnd: rnd, amp: 1 });
+    sketch(ctx, ellPts(cx, cy, r, r, 26), { stroke: trim, lw: r * 0.16, rnd: rnd, amp: 1 });
+    var p = [], q = [];
+    for (var k = 0; k < 10; k++) {
+      var a = -Math.PI / 2 + k * Math.PI / 5;
+      p.push([cx + Math.cos(a) * (k % 2 ? r * 0.42 : r * 0.97), cy + Math.sin(a) * (k % 2 ? r * 0.42 : r * 0.97)]);
+      q.push([cx + Math.cos(a) * (k % 2 ? r * 0.17 : r * 0.42), cy + Math.sin(a) * (k % 2 ? r * 0.17 : r * 0.42)]);
+    }
+    sketch(ctx, polyPts(p, 10), { fill: color, rnd: rnd, lw: 3.5, amp: 1.5 });
+    sketch(ctx, polyPts(q, 8), { fill: trim, rnd: rnd, lw: 3, amp: 1 });
   }
 
   function wavePts(y, amp, wl, phase) {
@@ -663,11 +819,18 @@
 
   /* ================= stickers ================= */
 
+  // r: how far from the centre a tap still grabs the sticker (at size 1).
+  // prev: how small the picture on the sticker button is drawn.
   var STICKERS = [
     { id: 'hat', name: 'Santa hat' },
     { id: 'beard', name: 'Santa beard' },
     { id: 'antlers', name: 'Antlers' },
     { id: 'nose', name: 'Red nose' },
+    { id: 'bubble', name: 'Speech bubble', text: 'Ho ho ho!', r: 115, prev: 0.3 },
+    { id: 'pasko', name: 'Maligayang Pasko', r: 150, prev: 0.21 },
+    { id: 'parol', name: 'Parol' },
+    { id: 'globe', name: 'Snow globe' },
+    { id: 'bell', name: 'Bell' },
     { id: 'star', name: 'Star' },
     { id: 'flake', name: 'Snowflake' },
     { id: 'gift', name: 'Gift' },
@@ -742,8 +905,69 @@
       ctx.beginPath(); ctx.arc(0, 6, 42, Math.PI * 1.1, Math.PI * 1.42); ctx.stroke();
       ctx.restore();
     },
-    cane: function (ctx) { candyCane(ctx, 26, 86, 118, false); }
+    cane: function (ctx) { candyCane(ctx, 26, 86, 118, false); },
+    bubble: function (ctx, rnd, st) {
+      var text = (st && st.text != null ? String(st.text) : 'Ho ho ho!').trim() || '…';
+      ctx.font = '700 46px ' + HAND;
+      var w = Math.max(150, ctx.measureText(text).width + 64), h = 98;
+      sketch(ctx, polyPts([[-w * 0.26, 20], [-w * 0.36, 82], [-w * 0.04, 24]], 10), { fill: '#ffffff', rnd: rnd, lw: 4 });
+      sketch(ctx, rrPts(-w / 2, -h / 2 - 14, w, h, 40, 26), { fill: '#ffffff', rnd: rnd, lw: 4 });
+      ctx.fillStyle = INK;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 0, -12);
+      ctx.textBaseline = 'alphabetic';
+    },
+    pasko: function (ctx, rnd) {
+      var text = 'Maligayang Pasko!';
+      ctx.font = '700 48px ' + HAND;
+      var w = ctx.measureText(text).width + 70, h = 76;
+      [-1, 1].forEach(function (d) {
+        var x0 = d * (w / 2 - 20), x1 = d * (w / 2 + 46);
+        sketch(ctx, polyPts([[x0, -h / 2 + 18], [x1, -h / 2 + 18], [x1 - d * 20, 4 + 18], [x1, h / 2 + 18], [x0, h / 2 + 18]], 14), { fill: '#8f2a24', rnd: rnd, lw: 4 });
+      });
+      sketch(ctx, rrPts(-w / 2, -h / 2, w, h, 10, 30), { fill: '#c8423a', rnd: rnd, lw: 4 });
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.strokeText(text, 0, 2);
+      ctx.fillStyle = '#fff6df'; ctx.fillText(text, 0, 2);
+      ctx.textBaseline = 'alphabetic';
+      star(ctx, -w / 2 + 6, -h / 2 + 4, 20, rnd);
+      star(ctx, w / 2 - 6, -h / 2 + 4, 20, rnd);
+    },
+    parol: function (ctx, rnd) { parol(ctx, 0, -18, 80, '#c8423a', '#e7c25a', rnd); },
+    globe: function (ctx, rnd) {
+      sketch(ctx, polyPts([[-74, 50], [74, 50], [60, 94], [-60, 94]], 14), { fill: '#a0632f', rnd: rnd, lw: 4 });
+      sketch(ctx, rrPts(-66, 84, 132, 16, 6, 14), { fill: '#7a4a26', rnd: rnd, lw: 3 });
+      sketch(ctx, ellPts(0, -18, 78, 78), { fill: '#dcefff', rnd: rnd, lw: 4 });
+      sketch(ctx, polyPts([[-62, 26], [62, 26], [56, 46], [-56, 46]], 12), { fill: '#ffffff', rnd: rnd, lw: 3, amp: 1 });
+      tree(ctx, 0, 30, 82, '#2f7a55', rnd, false);
+      for (var k = 0; k < 14; k++) dot(ctx, -55 + rnd() * 110, -80 + rnd() * 100, 3 + rnd() * 2.5, '#ffffff');
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(0, -18, 60, Math.PI * 1.1, Math.PI * 1.4); ctx.stroke();
+      ctx.restore();
+    },
+    bell: function (ctx, rnd) {
+      sketch(ctx, ellPts(0, 50, 14, 14, 10), { fill: '#a0632f', rnd: rnd, lw: 3.5 });
+      sketch(ctx, polyPts([[-70, 42], [-54, 22], [-48, -22], [-24, -58], [24, -58], [48, -22], [54, 22], [70, 42]], 14), { fill: '#e7c25a', rnd: rnd, lw: 4 });
+      sketch(ctx, linePts([[-60, 30], [60, 30]], 15), { stroke: '#c99a2a', lw: 7, rnd: rnd, closed: false, amp: 1 });
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-30, -36); ctx.quadraticCurveTo(-42, -6, -40, 18); ctx.stroke();
+      ctx.restore();
+      sketch(ctx, ellPts(-30, -70, 30, 17), { fill: '#c8423a', rnd: rnd, lw: 3.5 });
+      sketch(ctx, ellPts(30, -70, 30, 17), { fill: '#c8423a', rnd: rnd, lw: 3.5 });
+      sketch(ctx, ellPts(0, -68, 13, 13, 10), { fill: '#a8231f', rnd: rnd, lw: 3.5 });
+    }
   };
+
+  function stickerInfo(type) {
+    for (var i = 0; i < STICKERS.length; i++) if (STICKERS[i].id === type) return STICKERS[i];
+    return {};
+  }
+  function stickerRadius(type) { return stickerInfo(type).r || 95; }
 
   function drawSticker(ctx, st) {
     var art = STICKER_ART[st.type];
@@ -752,7 +976,7 @@
     ctx.translate(st.x, st.y);
     ctx.rotate(st.rot || 0);
     ctx.scale(st.s, st.s);
-    art(ctx, rng(st.seed || 7));
+    art(ctx, rng(st.seed || 7), st);
     ctx.restore();
   }
 
@@ -842,7 +1066,7 @@
     }
     if (o.selected != null && o.stickers && o.stickers[o.selected]) {
       var st = o.stickers[o.selected];
-      dashed(ctx, function () { ctx.beginPath(); ctx.arc(st.x, st.y, 104 * st.s, 0, Math.PI * 2); });
+      dashed(ctx, function () { ctx.beginPath(); ctx.arc(st.x, st.y, (stickerRadius(st.type) + 9) * st.s, 0, Math.PI * 2); });
     }
     ctx.restore();
   }
@@ -851,6 +1075,7 @@
     W: W, H: H, CONFIG: CONFIG,
     THEMES: THEMES, LAYOUTS: LAYOUTS, FILTERS: FILTERS, STICKERS: STICKERS, BEAUTY: BEAUTY,
     render: render, filtered: filtered, filterData: filterData, filterById: filterById,
-    beautyData: beautyData, beautyById: beautyById, drawSticker: drawSticker
+    beautyData: beautyData, beautyById: beautyById, drawSticker: drawSticker,
+    stickerInfo: stickerInfo, stickerRadius: stickerRadius
   };
 })();

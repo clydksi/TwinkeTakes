@@ -444,7 +444,7 @@
       els.capture.disabled = false;
       els.flip.disabled = false;
       var i = nextIndex();
-      setStatus((total() > 1 ? 'Photo ' + (i + 1) + ' of ' + total() + '. ' : '') + 'Press Capture when you’re ready!');
+      setStatus((total() > 1 ? 'Photo ' + (i + 1) + ' of ' + total() + '. ' : '') + 'Press Capture, tap the photo or press Space when you’re ready!');
       updateFlip();
       cancelAnimationFrame(state.raf);
       state.raf = requestAnimationFrame(loop);
@@ -513,13 +513,31 @@
     els.flash.classList.add('is-on');
   }
 
-  els.capture.addEventListener('click', function () {
-    if (state.busy || !state.stream) return;
+  function startShooting() {
+    if (state.busy || !state.stream || state.phase !== 'shoot') return;
     unlockAudio();
     state.busy = true;
     els.capture.disabled = true;
     els.flip.disabled = true;
     shootNext(true);
+  }
+  els.capture.addEventListener('click', startShooting);
+
+  // Hands-free: tap anywhere on the photo, or press Space / Enter, to start the countdown.
+  // Handy when the phone is propped up and everyone is in the shot.
+  var pinchedAt = 0;
+  els.canvas.addEventListener('click', function () {
+    if (state.view !== 'studio' || state.phase !== 'shoot' || state.mode !== 'camera') return;
+    if (Date.now() - pinchedAt < 400) return; // that was a zoom pinch, not a tap
+    startShooting();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (state.view !== 'studio' || state.phase !== 'shoot' || state.mode !== 'camera') return;
+    if (e.key !== ' ' && e.key !== 'Enter') return;
+    var t = e.target;
+    if (t && t !== document.body && t !== els.canvas && /^(BUTTON|INPUT|SELECT|TEXTAREA|A|LABEL)$/.test(t.tagName)) return;
+    e.preventDefault();
+    startShooting();
   });
 
   els.flip.addEventListener('click', function () {
@@ -731,9 +749,9 @@
     var c = document.createElement('canvas');
     c.width = c.height = 96;
     var g = c.getContext('2d');
-    g.translate(48, 48);
-    g.scale(0.4, 0.4);
-    C.drawSticker(g, { type: s.id, x: 0, y: 0, s: 1, rot: 0 });
+    g.translate(48, 50);
+    g.scale(s.prev || 0.4, s.prev || 0.4);
+    C.drawSticker(g, { type: s.id, x: 0, y: 0, s: 1, rot: 0, text: s.text });
     b.appendChild(c);
     b.addEventListener('click', function () { addSticker(s); });
     els.stickers.appendChild(b);
@@ -748,8 +766,9 @@
       type: s.id,
       x: W / 2 + (Math.random() - 0.5) * 240,
       y: H / 2 + (Math.random() - 0.5) * 240,
-      s: 1.2,
+      s: s.prev && s.prev < 0.3 ? 1 : 1.2,
       rot: 0,
+      text: s.text,
       seed: 1 + Math.floor(Math.random() * 1000)
     });
     state.selected = state.stickers.length - 1;
@@ -757,12 +776,23 @@
     updateRetakeBar();
     updateStickerTools();
     draw();
-    setStatus(s.name + ' added. Drag it into place.');
+    setStatus(s.name + ' added. Drag it into place.' + (s.text ? ' Type your own words below the stickers.' : ''));
   }
 
+  var bubbleRow = $('[data-bubble-row]'), bubbleText = $('[data-bubble-text]');
   function updateStickerTools() {
-    els.stickerTools.hidden = !(state.phase === 'review' && state.selected >= 0);
+    var st = state.stickers[state.selected];
+    els.stickerTools.hidden = !(state.phase === 'review' && st);
+    var isText = !!(st && st.text != null);
+    bubbleRow.hidden = els.stickerTools.hidden || !isText;
+    if (isText && document.activeElement !== bubbleText) bubbleText.value = st.text;
   }
+  bubbleText.addEventListener('input', function () {
+    var st = state.stickers[state.selected];
+    if (!st || st.text == null) return;
+    st.text = bubbleText.value;
+    draw();
+  });
 
   function stickerAction(act) {
     var st = state.stickers[state.selected];
@@ -799,7 +829,7 @@
   function hitSticker(x, y) {
     for (var k = state.stickers.length - 1; k >= 0; k--) {
       var st = state.stickers[k];
-      if (Math.hypot(x - st.x, y - st.y) < 95 * st.s) return k;
+      if (Math.hypot(x - st.x, y - st.y) < C.stickerRadius(st.type) * st.s) return k;
     }
     return -1;
   }
@@ -880,6 +910,7 @@
 
   function endPointer(e) {
     pointers.delete(e.pointerId);
+    if (pinch) pinchedAt = Date.now();
     if (pointers.size < 2) pinch = null;
     if (drag && drag.id === e.pointerId) drag = null;
   }
@@ -966,6 +997,7 @@
       state.file = null;
       try { state.file = new File([blob], name, { type: 'image/jpeg' }); } catch (e) { /* old browser */ }
       els.share.hidden = !canShareFile(state.file);
+      makeStory(out);
       els.gif.hidden = !gifReady();
       els.gif.disabled = false;
       els.gifDownload.hidden = true;
@@ -975,6 +1007,68 @@
       location.hash = '#/result';
     }, 'image/jpeg', 0.92);
   }
+
+  // Story size (9:16, 1080×1920): the strip on a soft blurred copy of itself, with the name above.
+  // Fits Instagram, Facebook and Messenger Stories without cropping.
+  var story = { url: null, file: null };
+  var storyBtn = $('[data-story]');
+  function makeStory(strip) {
+    var SW = 1080, SH = 1920;
+    var c = document.createElement('canvas');
+    c.width = SW; c.height = SH;
+    var g = c.getContext('2d');
+    // blurred background: shrink to a few pixels, then stretch back up (works in every browser)
+    var tiny = document.createElement('canvas');
+    tiny.width = 27; tiny.height = 48;
+    var tg = tiny.getContext('2d');
+    var sc = Math.max(27 / W, 48 / H);
+    tg.drawImage(strip, (27 - W * sc) / 2, (48 - H * sc) / 2, W * sc, H * sc);
+    g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(tiny, 0, 0, SW, SH);
+    g.fillStyle = 'rgba(20, 26, 44, .28)';
+    g.fillRect(0, 0, SW, SH);
+    // the strip on a white photo card
+    var sw = 900, sh = sw * H / W, sx = (SW - sw) / 2, sy = 390;
+    g.save();
+    g.translate(SW / 2, sy + sh / 2);
+    g.rotate(-0.025);
+    g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 50; g.shadowOffsetY = 18;
+    g.fillStyle = '#ffffff';
+    g.fillRect(-sw / 2 - 18, -sh / 2 - 18, sw + 36, sh + 36);
+    g.shadowColor = 'transparent';
+    g.drawImage(strip, -sw / 2, -sh / 2, sw, sh);
+    g.restore();
+    // name and tagline
+    var hand = '"Gaegu", "Comic Sans MS", cursive';
+    g.textAlign = 'center';
+    g.lineJoin = 'round';
+    g.font = '700 104px ' + hand;
+    g.lineWidth = 12; g.strokeStyle = '#3b4a52'; g.strokeText('TwinkleTakes ✦', SW / 2, 260);
+    g.fillStyle = '#ffffff'; g.fillText('TwinkleTakes ✦', SW / 2, 260);
+    g.font = '700 50px ' + hand;
+    g.lineWidth = 9; g.strokeText('Capture a Little Christmas Magic', SW / 2, sy + sh + 140);
+    g.fillText('Capture a Little Christmas Magic', SW / 2, sy + sh + 140);
+
+    if (story.url) URL.revokeObjectURL(story.url);
+    story.url = null; story.file = null;
+    storyBtn.hidden = true;
+    c.toBlob(function (blob) {
+      if (!blob) return;
+      var name = C.CONFIG.fileName + '-story-' + stamp() + '.jpg';
+      story.url = URL.createObjectURL(blob);
+      try { story.file = new File([blob], name, { type: 'image/jpeg' }); } catch (e) { story.file = null; }
+      storyBtn.href = story.url;
+      storyBtn.setAttribute('download', name);
+      storyBtn.hidden = false;
+    }, 'image/jpeg', 0.9);
+  }
+  // On phones that can share files, the Story button opens the share sheet (Instagram, Facebook, Messenger…).
+  storyBtn.addEventListener('click', function (e) {
+    if (!canShareFile(story.file)) return; // plain download
+    e.preventDefault();
+    navigator.share({ files: [story.file], title: 'My Christmas Story' }).catch(function () { /* cancelled */ });
+  });
 
   els.share.addEventListener('click', function () {
     if (!state.file) return;
