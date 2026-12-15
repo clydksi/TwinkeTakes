@@ -164,6 +164,29 @@ label.btn:focus-within { outline: 3px solid var(--red); outline-offset: 3px; }
 .picker__name { margin: 0; min-width: 170px; text-align: center; font: 700 1.5rem/1.1 var(--hand); }
 .picker__count { display: block; font: .8rem var(--serif); color: var(--ink-soft); }
 
+.layouts {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0; padding: 0; border: 0;
+}
+.layouts__legend {
+  float: left; margin-right: 6px;
+  font: 700 1.15rem/1 var(--hand); color: var(--ink-soft);
+}
+.layout {
+  display: grid; place-items: center;
+  width: 44px; height: 50px;
+  background: var(--card);
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+.layout svg { width: 24px; height: 30px; fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.layout:hover { transform: translateY(-1px); }
+.layout.is-on { background: var(--ink); border-color: var(--ink); }
+.layout.is-on svg { stroke: #fff; fill: rgba(255, 255, 255, .25); }
+.layout:focus-within { outline: 3px solid var(--red); outline-offset: 2px; }
+
 /* ---------- Menu ---------- */
 .title { margin: 18px 0 4px; width: min(600px, 92vw); }
 .title__svg { display: block; width: 100%; height: auto; overflow: visible; }

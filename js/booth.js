@@ -15,10 +15,16 @@
   var W = 1080, H = 1350;
   var INK = '#3b4a52';
   var HAND = '"Gaegu", "Comic Sans MS", cursive';
-  var SLOTS = [
-    { x: 80, y: 150, w: 920, h: 520 },
-    { x: 80, y: 710, w: 920, h: 520 }
-  ];
+  // Photo layouts. All share the same 1080×1350 strip, so every frame works with every layout.
+  var LAYOUTS = {
+    one: { slots: [{ x: 80, y: 150, w: 920, h: 1080 }] },
+    two: { slots: [{ x: 80, y: 150, w: 920, h: 520 }, { x: 80, y: 710, w: 920, h: 520 }] },
+    three: { slots: [{ x: 80, y: 150, w: 920, h: 336 }, { x: 80, y: 522, w: 920, h: 336 }, { x: 80, y: 894, w: 920, h: 336 }] },
+    four: { slots: [
+      { x: 80, y: 150, w: 440, h: 520 }, { x: 560, y: 150, w: 440, h: 520 },
+      { x: 80, y: 710, w: 440, h: 520 }, { x: 560, y: 710, w: 440, h: 520 }
+    ] }
+  };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ================= drawing helpers (hand-drawn look) ================= */
@@ -385,8 +391,139 @@
         gift(ctx, W - 250, H - 92, 96, 74, '#2f7a55', '#e7c25a', rnd);
         gift(ctx, W - 140, H - 74, 70, 56, '#fbf3e4', '#d6453c', rnd);
       }
+    },
+    {
+      id: 'candy', name: 'Candy Cane', sign: 'CANDY CANE', seed: 51, empty: '#fbe4e2',
+      credit: INK, creditBg: '#ffffff',
+      booth: { main: '#f7f1ea', dark: '#d9cfc4', top: '#fffaf4', sign: '#ffffff', curtain: '#d6453c', letter: '#d6453c', orn: '#2f7a55' },
+      bg: function (ctx) {
+        ctx.fillStyle = '#fff7f2'; ctx.fillRect(0, 0, W, H);
+        ctx.save();
+        ctx.strokeStyle = '#d6453c'; ctx.lineWidth = 30;
+        for (var x = -H; x < W + H; x += 84) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H, H); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(47,122,85,.55)'; ctx.lineWidth = 8;
+        for (var x2 = -H + 42; x2 < W + H; x2 += 84) {
+          ctx.beginPath(); ctx.moveTo(x2, 0); ctx.lineTo(x2 + H, H); ctx.stroke();
+        }
+        ctx.restore();
+      },
+      mat: function (ctx, r, i, rnd) {
+        sketch(ctx, rrPts(r.x - 18, r.y - 18, r.w + 36, r.h + 36, 24), { fill: '#ffffff', rnd: rnd, lw: 4 });
+      },
+      front: function (ctx, r, i, rnd) {
+        sketch(ctx, rrPts(r.x, r.y, r.w, r.h, 12), { rnd: rnd, lw: 3 });
+        if (i === 0) peppermint(ctx, r.x + r.w - 6, r.y + 6, 34, rnd);
+        else peppermint(ctx, r.x + 8, r.y + r.h - 6, 30, rnd);
+      },
+      over: function (ctx) {
+        candyCane(ctx, W - 170, H - 26, 100, false);
+        candyCane(ctx, W - 96, H - 26, 124, true);
+      }
+    },
+    {
+      id: 'forest', name: 'Winter Forest', sign: 'WINTER FOREST', seed: 63, empty: '#d9e9df',
+      credit: INK,
+      booth: { main: '#6fae8b', dark: '#3e7a5b', top: '#9fcbb2', sign: '#eef6ef', curtain: '#1f4d3a', letter: '#2f7a55', orn: '#c8423a' },
+      bg: function (ctx, rnd) {
+        var g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#1f4d3a'); g.addColorStop(1, '#2f6e52');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        for (var k = 0; k < 40; k++) tree(ctx, rnd() * W, rnd() * H, 50 + rnd() * 40, 'rgba(18,52,38,.55)', rnd, true);
+      },
+      mat: function (ctx, r, i, rnd) {
+        sketch(ctx, rrPts(r.x - 16, r.y - 16, r.w + 32, r.h + 32, 20), { fill: '#f4efe6', rnd: rnd, lw: 4 });
+      },
+      front: function (ctx, r, i, rnd) {
+        sketch(ctx, rrPts(r.x, r.y, r.w, r.h, 12), { rnd: rnd, lw: 3 });
+        sketch(ctx, capPts(r, rnd, 32, 6, 18), { fill: '#ffffff', rnd: rnd, lw: 3.5 });
+      },
+      over: function (ctx, rnd, t) {
+        sketch(ctx, wavePts(H - 66, 10, 90, 2).concat([[W + 30, H + 30], [-30, H + 30]]), { fill: '#f8fbfd', rnd: rnd, lw: 4 });
+        [[620, 96, '#2f7a55'], [700, 130, '#3b8c62'], [790, 104, '#2a6b4b'], [880, 140, '#3b8c62'], [975, 112, '#2f7a55']].forEach(function (tr) {
+          tree(ctx, tr[0], H - 48, tr[1], tr[2], rnd, false);
+        });
+        flakes(ctx, t, '#ffffff', 40, 9);
+      }
+    },
+    {
+      id: 'aurora', name: 'Northern Lights', sign: 'NORTHERN LIGHTS', seed: 77, empty: '#dfe6f2',
+      credit: '#e9f1f8',
+      booth: { main: '#7d8cc4', dark: '#4d5c94', top: '#a7b3de', sign: '#e8ecf8', curtain: '#16324a', letter: '#3fbf9c', orn: '#e7c25a' },
+      bg: function (ctx, rnd, t) {
+        var g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#0d1a30'); g.addColorStop(1, '#1b3a55');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        for (var k = 0; k < 90; k++) dot(ctx, rnd() * W, rnd() * H, 1.2 + rnd() * 2.4, 'rgba(255,255,255,.7)');
+        var bands = [['#5fe0b5', 260, 0], ['#7fd3f0', 520, 1.7], ['#b48cf0', 820, 3.1], ['#5fe0b5', 1080, 4.4]];
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        bands.forEach(function (b) {
+          ctx.globalAlpha = 0.28;
+          ctx.fillStyle = b[0];
+          ctx.beginPath();
+          var x;
+          for (x = -30; x <= W + 30; x += 30) ctx.lineTo(x, b[1] + Math.sin(x / 160 + b[2] + t * 0.25) * 60);
+          for (x = W + 30; x >= -30; x -= 30) ctx.lineTo(x, b[1] + 150 + Math.sin(x / 130 + b[2] + t * 0.2) * 70);
+          ctx.closePath();
+          ctx.fill();
+        });
+        ctx.restore();
+        sketch(ctx, polyPts([[-30, H + 30], [-30, H - 90], [110, H - 160], [230, H - 96], [370, H - 182], [520, H - 100], [650, H - 170], [800, H - 92], [930, H - 160], [W + 30, H - 104], [W + 30, H + 30]], 30), { fill: '#24364f', rnd: rnd, lw: 4 });
+      },
+      mat: function (ctx, r, i, rnd) {
+        sketch(ctx, rrPts(r.x - 16, r.y - 16, r.w + 32, r.h + 32, 22), { fill: '#eef3f8', rnd: rnd, lw: 4 });
+      },
+      front: function (ctx, r, i, rnd) {
+        sketch(ctx, rrPts(r.x, r.y, r.w, r.h, 12), { rnd: rnd, lw: 3 });
+        star(ctx, i ? r.x + 18 : r.x + r.w - 18, i ? r.y + r.h - 18 : r.y + 18, 26, rnd);
+      },
+      over: function (ctx, rnd, t) { flakes(ctx, t, '#ffffff', 28, 13); }
     }
   ];
+
+  function candyCane(ctx, x, y, h, flip) {
+    ctx.save();
+    ctx.translate(x, y);
+    if (flip) ctx.scale(-1, 1);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -h);
+    ctx.arc(-26, -h, 26, 0, Math.PI, true);
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = INK; ctx.lineWidth = 30; ctx.stroke();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 23; ctx.stroke();
+    ctx.setLineDash([15, 15]);
+    ctx.strokeStyle = '#d6453c'; ctx.stroke();
+    ctx.restore();
+  }
+
+  function tree(ctx, x, base, h, color, rnd, flat) {
+    var w = h * 0.62;
+    if (flat) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, base - h); ctx.lineTo(x + w / 2, base); ctx.lineTo(x - w / 2, base);
+      ctx.closePath(); ctx.fill();
+      return;
+    }
+    sketch(ctx, polyPts([[x - 7, base], [x + 7, base], [x + 7, base + 16], [x - 7, base + 16]], 10), { fill: '#7a4a26', rnd: rnd, lw: 3 });
+    for (var k = 0; k < 3; k++) {
+      var tb = base - k * h * 0.28, tw = w * (1 - k * 0.24), th = h * 0.46;
+      sketch(ctx, polyPts([[x - tw / 2, tb], [x, tb - th], [x + tw / 2, tb]], 16), { fill: color, rnd: rnd, lw: 3.5 });
+    }
+    sketch(ctx, ellPts(x, base - h * 0.98, 7, 7, 8), { fill: '#e7c25a', rnd: rnd, lw: 2.5, amp: 1 });
+  }
+
+  function star(ctx, cx, cy, r, rnd) {
+    var p = [];
+    for (var k = 0; k < 10; k++) {
+      var a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.45 : r;
+      p.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+    }
+    sketch(ctx, polyPts(p, 8), { fill: '#e7c25a', rnd: rnd, lw: 3, amp: 1.5 });
+  }
 
   function wavePts(y, amp, wl, phase) {
     var p = [];
@@ -419,7 +556,7 @@
     ctx.save();
     th.bg(ctx, rnd, o.t);
     grain(ctx);
-    SLOTS.forEach(function (r, i) {
+    (LAYOUTS[o.layout] || LAYOUTS.two).slots.forEach(function (r, i) {
       th.mat(ctx, r, i, rnd);
       ctx.save();
       rrPath(ctx, r.x, r.y, r.w, r.h, 12);
@@ -429,7 +566,7 @@
       if (p) drawn = drawCover(ctx, p, r, false);
       else if (o.live && i === o.liveIndex) drawn = drawCover(ctx, o.live, r, o.mirror);
       if (!drawn) {
-        if (o.sample) sample(ctx, r, i, rng(40 + i), th);
+        if (o.sample) sample(ctx, r, i % 2, rng(40 + i), th);
         else {
           ctx.fillStyle = th.empty;
           ctx.fillRect(r.x, r.y, r.w, r.h);
@@ -444,9 +581,13 @@
     });
     th.over(ctx, rnd, o.t);
     mascot(ctx, W / 2, 92, 48, rnd);
-    ctx.fillStyle = th.credit;
     ctx.font = '700 36px ' + HAND;
     ctx.textAlign = 'left';
+    if (th.creditBg) {
+      var tw = ctx.measureText(CONFIG.credit).width;
+      sketch(ctx, rrPts(28, H - 80, tw + 34, 60, 26, 24), { fill: th.creditBg, rnd: rnd, lw: 3.5 });
+    }
+    ctx.fillStyle = th.credit;
     ctx.fillText(CONFIG.credit, 44, H - 34);
     ctx.restore();
   }
@@ -490,6 +631,7 @@
 
   var state = {
     theme: 0,
+    layout: 'two',
     view: '',
     mode: 'camera',
     photos: [null, null],
@@ -506,7 +648,12 @@
   try {
     var saved = parseInt(sessionStorage.getItem('cwb-theme'), 10);
     if (saved >= 0 && saved < THEMES.length) state.theme = saved;
+    var savedLayout = sessionStorage.getItem('cwb-layout');
+    if (LAYOUTS[savedLayout]) state.layout = savedLayout;
   } catch (e) { /* storage blocked: fine */ }
+
+  function total() { return LAYOUTS[state.layout].slots.length; }
+  function plural(n) { return n === 1 ? '1 photo' : n + ' photos'; }
 
   var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat|Messenger|MicroMessenger/i.test(navigator.userAgent);
@@ -526,6 +673,12 @@
       els.sign.removeAttribute('textLength');
     }
     els.title.textContent = th.sign;
+    if (th.sign.length > 11) {
+      els.title.setAttribute('textLength', '580');
+      els.title.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+    } else {
+      els.title.removeAttribute('textLength');
+    }
     els.titleText.textContent = th.name;
     els.themeName.textContent = th.name;
     els.themeCount.textContent = (state.theme + 1) + ' / ' + THEMES.length;
@@ -541,8 +694,28 @@
   function drawPreview() {
     var c = els.preview, pctx = c.getContext('2d');
     pctx.setTransform(c.width / W, 0, 0, c.height / H, 0, 0);
-    render(pctx, { theme: state.theme, sample: true, t: 3 });
+    render(pctx, { theme: state.theme, layout: state.layout, sample: true, t: 3 });
   }
+
+  /* ---------- layout picker ---------- */
+
+  var layoutInputs = document.querySelectorAll('input[name="layout"]');
+  function syncLayout() {
+    layoutInputs.forEach(function (inp) {
+      inp.checked = inp.value === state.layout;
+      inp.parentNode.classList.toggle('is-on', inp.checked);
+    });
+  }
+  layoutInputs.forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      if (!inp.checked || !LAYOUTS[inp.value]) return;
+      state.layout = inp.value;
+      try { sessionStorage.setItem('cwb-layout', state.layout); } catch (e) { /* ignore */ }
+      syncLayout();
+      applyTheme(true);
+    });
+  });
+  syncLayout();
 
   function step(d) {
     state.theme = (state.theme + d + THEMES.length) % THEMES.length;
@@ -561,6 +734,7 @@
   });
   document.addEventListener('keydown', function (e) {
     if (state.view !== 'home' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target && e.target.tagName === 'INPUT') return; // arrows move between layouts there
     if (e.key === 'ArrowLeft') step(-1);
     else if (e.key === 'ArrowRight') step(1);
   });
@@ -621,7 +795,8 @@
     stopCamera();
     clearTimers();
     state.mode = mode;
-    state.photos = [null, null];
+    state.photos = [];
+    for (var n = 0; n < total(); n++) state.photos.push(null);
     state.busy = false;
     var isCam = mode === 'camera';
     els.camControls.hidden = !isCam;
@@ -634,7 +809,7 @@
     els.badge.hidden = true;
     draw();
     if (isCam) startCamera();
-    else setStatus('Choose 2 photos from your device.');
+    else setStatus('Choose ' + plural(total()) + ' from your device.');
   }
 
   function leaveStudio() {
@@ -647,13 +822,14 @@
   function draw() {
     render(ctx, {
       theme: state.theme,
+      layout: state.layout,
       photos: state.photos,
       live: state.stream ? els.video : null,
       liveIndex: nextIndex(),
       mirror: state.facing === 'user',
       t: reduceMotion.matches ? 0 : state.t
     });
-    els.canvas.setAttribute('aria-label', 'Your ' + THEMES[state.theme].name + ' photo strip, ' + filled() + ' of 2 photos added');
+    els.canvas.setAttribute('aria-label', 'Your ' + THEMES[state.theme].name + ' photo strip, ' + filled() + ' of ' + plural(total()) + ' added');
   }
 
   function loop(now) {
@@ -687,7 +863,7 @@
     }).then(function () {
       if (token !== state.camToken || !state.stream) return;
       els.capture.disabled = false;
-      setStatus('Photo ' + (nextIndex() + 1) + ' of 2. Press Capture when you’re ready!');
+      setStatus((total() > 1 ? 'Photo ' + (nextIndex() + 1) + ' of ' + total() + '. ' : '') + 'Press Capture when you’re ready!');
       updateFlip();
       cancelAnimationFrame(state.raf);
       state.raf = requestAnimationFrame(loop);
@@ -735,7 +911,7 @@
   function shootNext() {
     var i = nextIndex();
     if (i < 0) { finish(); return; }
-    setStatus('Photo ' + (i + 1) + ' of 2. Smile!');
+    setStatus((total() > 1 ? 'Photo ' + (i + 1) + ' of ' + total() + '. ' : '') + 'Smile!');
     countdown(3, function () {
       if (!state.stream) return;
       snap(i);
@@ -816,7 +992,7 @@
         schedule(finish, 600);
       } else {
         els.uploadLabel.textContent = 'Upload photo ' + (nextIndex() + 1);
-        setStatus('Now choose photo ' + (nextIndex() + 1) + ' of 2.');
+        setStatus('Now choose photo ' + (nextIndex() + 1) + ' of ' + total() + '.');
       }
     }).catch(function () {
       setStatus('That file couldn’t be opened. Try a JPG or PNG photo.', true);
@@ -831,7 +1007,7 @@
     var t = reduceMotion.matches ? 0 : state.t;
     var out = document.createElement('canvas');
     out.width = W; out.height = H;
-    render(out.getContext('2d'), { theme: state.theme, photos: state.photos, t: t });
+    render(out.getContext('2d'), { theme: state.theme, layout: state.layout, photos: state.photos, t: t });
     stopCamera();
     state.busy = false;
     els.flip.disabled = false;

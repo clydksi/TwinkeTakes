@@ -2,9 +2,9 @@
 
 A small, hand-drawn Christmas **photo booth** that runs entirely in the visitor's browser.
 
-1. **Home**: pick one of three frames (Snowy Night, Gingerbread, Merry & Bright) and tap **Select**.
+1. **Home**: pick a frame (Snowy Night, Gingerbread, Merry & Bright, Candy Cane, Winter Forest, Northern Lights) and a layout (1, 2, 3 or 4 photos), then tap **Select**.
 2. **Menu**: choose **Take photos** (camera) or **Upload photos** (from the gallery).
-3. **Studio**: press **Capture**. A 3‑2‑1 countdown takes two photos in a row.
+3. **Studio**: press **Capture**. A 3‑2‑1 countdown takes the photos in a row.
 4. **Result**: **Download** the strip, or **Share** it on phones.
 
 - No build step, no frameworks and no dependencies: plain HTML, CSS and JavaScript.
@@ -39,7 +39,9 @@ Frames are drawn in code (no image files) in `js/booth.js`, in the `THEMES` list
 - `booth` colours for the illustration on the home page,
 - `bg`, `mat`, `front` and `over` functions that draw the background, the photo borders, the decorations on top of each photo and the extras (snow, lights, gifts).
 
-To add a frame, copy one entry and change its colours and decorations. The strip is 1080×1350 with two 920×520 photo slots.
+To add a frame, copy one entry and change its colours and decorations. Draw decorations relative to the slot rectangle `r` they receive, so they fit every layout.
+
+Layouts live in `LAYOUTS` at the top of `js/booth.js`. Every layout uses the same 1080×1350 strip, so any frame works with any layout. A slot is `{ x, y, w, h }`; keep the top slot at `y: 150` (room for the snowman) and the bottom of the last slot at `1230` (room for the credit line).
 
 ## Privacy and the camera
 

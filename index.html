@@ -115,9 +115,32 @@
 
       <div class="picker" role="group" aria-label="Photo frame">
         <button class="icon-btn" type="button" data-theme-prev aria-label="Previous frame">&#8249;</button>
-        <p class="picker__name" aria-live="polite"><span data-theme-name>Snowy Night</span> <span class="picker__count" data-theme-count>1 / 3</span></p>
+        <p class="picker__name" aria-live="polite"><span data-theme-name>Snowy Night</span> <span class="picker__count" data-theme-count>1 / 6</span></p>
         <button class="icon-btn" type="button" data-theme-next aria-label="Next frame">&#8250;</button>
       </div>
+      <fieldset class="layouts">
+        <legend class="layouts__legend">Layout</legend>
+        <label class="layout" title="1 photo">
+          <input class="sr-only" type="radio" name="layout" value="one">
+          <svg viewBox="0 0 24 30" aria-hidden="true"><rect x="4" y="4" width="16" height="22" rx="1.5"/></svg>
+          <span class="sr-only">1 photo</span>
+        </label>
+        <label class="layout" title="2 photos">
+          <input class="sr-only" type="radio" name="layout" value="two" checked>
+          <svg viewBox="0 0 24 30" aria-hidden="true"><rect x="4" y="4" width="16" height="10.5" rx="1.5"/><rect x="4" y="15.5" width="16" height="10.5" rx="1.5"/></svg>
+          <span class="sr-only">2 photos</span>
+        </label>
+        <label class="layout" title="3 photos">
+          <input class="sr-only" type="radio" name="layout" value="three">
+          <svg viewBox="0 0 24 30" aria-hidden="true"><rect x="4" y="4" width="16" height="6.7" rx="1.2"/><rect x="4" y="11.7" width="16" height="6.7" rx="1.2"/><rect x="4" y="19.4" width="16" height="6.6" rx="1.2"/></svg>
+          <span class="sr-only">3 photos</span>
+        </label>
+        <label class="layout" title="4 photos">
+          <input class="sr-only" type="radio" name="layout" value="four">
+          <svg viewBox="0 0 24 30" aria-hidden="true"><rect x="4" y="4" width="7.5" height="10.5" rx="1.2"/><rect x="12.5" y="4" width="7.5" height="10.5" rx="1.2"/><rect x="4" y="15.5" width="7.5" height="10.5" rx="1.2"/><rect x="12.5" y="15.5" width="7.5" height="10.5" rx="1.2"/></svg>
+          <span class="sr-only">4 photos</span>
+        </label>
+      </fieldset>
       <a class="btn" href="#/menu" data-select>Select</a>
     </section>
 
