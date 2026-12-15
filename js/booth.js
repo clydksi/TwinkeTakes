@@ -562,18 +562,102 @@
     }
   }
 
-  // Filtered copy of a photo, cached on the photo so it is made only once per filter.
-  function filtered(src, id) {
-    if (!id || id === 'none') return src;
-    if (src._cwbF && src._cwbF.id === id) return src._cwbF.c;
+  /* ---------- beauty: skin smoothing, even tone, soft glow ---------- */
+
+  var BEAUTY = [
+    { id: 'off', name: 'Off', amt: 0 },
+    { id: 'light', name: 'Light', amt: 0.45 },
+    { id: 'medium', name: 'Medium', amt: 0.7 },
+    { id: 'strong', name: 'Strong', amt: 0.95 }
+  ];
+
+  function beautyById(id) {
+    for (var i = 0; i < BEAUTY.length; i++) if (BEAUTY[i].id === id) return BEAUTY[i];
+    return BEAUTY[0];
+  }
+
+  // One box-blur pass along rows (step 4) or columns (step 4 * w), edges clamped.
+  function boxPass(s, d, w, h, r, horizontal) {
+    var n = r * 2 + 1, lines = horizontal ? h : w, len = horizontal ? w : h;
+    var stride = horizontal ? 4 : w * 4, lineStep = horizontal ? w * 4 : 4;
+    for (var l = 0; l < lines; l++) {
+      var base = l * lineStep;
+      for (var c = 0; c < 3; c++) {
+        var sum = 0, k, x;
+        for (k = -r; k <= r; k++) sum += s[base + (k < 0 ? 0 : k >= len ? len - 1 : k) * stride + c];
+        for (x = 0; x < len; x++) {
+          d[base + x * stride + c] = sum / n;
+          var add = x + r + 1, rem = x - r;
+          sum += s[base + (add >= len ? len - 1 : add) * stride + c] - s[base + (rem < 0 ? 0 : rem) * stride + c];
+        }
+      }
+    }
+  }
+
+  function blurCopy(d, w, h, r) {
+    var a = new Uint8ClampedArray(d.length), b = new Uint8ClampedArray(d.length);
+    boxPass(d, a, w, h, r, true);
+    boxPass(a, b, w, h, r, false);
+    boxPass(b, a, w, h, r, true);
+    boxPass(a, b, w, h, r, false); // two box blurs ≈ a soft gaussian
+    return b;
+  }
+
+  function band(v, lo, hi, f) {
+    if (v < lo - f || v > hi + f) return 0;
+    if (v < lo) return (v - lo + f) / f;
+    if (v > hi) return (hi + f - v) / f;
+    return 1;
+  }
+
+  function skinness(R, G, B, y) {
+    var cb = 128 - 0.168736 * R - 0.331264 * G + 0.5 * B;
+    var cr = 128 + 0.5 * R - 0.418688 * G - 0.081312 * B;
+    return band(cb, 77, 127, 12) * band(cr, 133, 173, 12) * (y > 50 ? 1 : y / 50);
+  }
+
+  // Smooths skin-coloured areas while keeping edges (eyes, lips, hair) crisp,
+  // then lifts and evens the skin tone a little. Works on any face, no face detection.
+  function beautyData(img, level) {
+    var amt = level && level.amt;
+    if (!amt) return;
+    var w = img.width, h = img.height, d = img.data;
+    var r = Math.max(2, Math.round(Math.max(w, h) / 200 * (0.6 + amt)));
+    var b = blurCopy(d, w, h, r);
+    for (var i = 0; i < d.length; i += 4) {
+      var R = d[i], G = d[i + 1], B = d[i + 2];
+      var y = 0.299 * R + 0.587 * G + 0.114 * B;
+      var by = 0.299 * b[i] + 0.587 * b[i + 1] + 0.114 * b[i + 2];
+      // Skin is judged on the softened colour too, so small spots inside the skin count as skin.
+      var skin = Math.max(skinness(R, G, B, y), skinness(b[i], b[i + 1], b[i + 2], by));
+      if (!skin) continue;
+      // Only strong edges (eyes, lips, hairline) are protected; small spots get smoothed.
+      var diff = Math.abs(y - by);
+      var keep = diff > 55 ? 0 : 1 - diff / 55;
+      var k = amt * skin * (0.15 + 0.85 * keep);
+      var lift = amt * skin * 12;
+      d[i] = R + (b[i] - R) * k + lift;
+      d[i + 1] = G + (b[i + 1] - G) * k + lift * 0.92;
+      d[i + 2] = B + (b[i + 2] - B) * k + lift * 0.86;
+    }
+  }
+
+  // Beautified and filtered copy of a photo, cached on the photo so it is made only once per look.
+  function filtered(src, id, beauty) {
+    id = id || 'none';
+    beauty = beauty || 'off';
+    if (id === 'none' && beauty === 'off') return src;
+    var key = beauty + '|' + id;
+    if (src._cwbF && src._cwbF.key === key) return src._cwbF.c;
     var c = document.createElement('canvas');
     c.width = src.width; c.height = src.height;
     var cx = c.getContext('2d');
     cx.drawImage(src, 0, 0);
     var img = cx.getImageData(0, 0, c.width, c.height);
+    beautyData(img, beautyById(beauty));
     filterData(img.data, filterById(id));
     cx.putImageData(img, 0, 0);
-    src._cwbF = { id: id, c: c };
+    src._cwbF = { key: key, c: c };
     return c;
   }
 
@@ -731,7 +815,7 @@
       ctx.clip();
       var p = o.photos && o.photos[i];
       var drawn = false;
-      if (p) drawn = drawCover(ctx, filtered(p, o.filter), r);
+      if (p) drawn = drawCover(ctx, filtered(p, o.filter, o.beauty), r);
       else if (o.live && i === o.liveIndex) drawn = drawCover(ctx, o.live, r);
       if (!drawn) {
         if (o.sample) sample(ctx, r, i % 2, rng(40 + i), th);
@@ -765,7 +849,8 @@
 
   window.CWB = {
     W: W, H: H, CONFIG: CONFIG,
-    THEMES: THEMES, LAYOUTS: LAYOUTS, FILTERS: FILTERS, STICKERS: STICKERS,
-    render: render, filtered: filtered, filterData: filterData, filterById: filterById, drawSticker: drawSticker
+    THEMES: THEMES, LAYOUTS: LAYOUTS, FILTERS: FILTERS, STICKERS: STICKERS, BEAUTY: BEAUTY,
+    render: render, filtered: filtered, filterData: filterData, filterById: filterById,
+    beautyData: beautyData, beautyById: beautyById, drawSticker: drawSticker
   };
 })();

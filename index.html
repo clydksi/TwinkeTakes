@@ -187,6 +187,10 @@
               <button class="icon-btn icon-btn--lg" type="button" data-flip aria-label="Switch camera" hidden>&#8635;</button>
             </div>
             <div class="card">
+              <div class="option" role="group" aria-labelledby="beauty-label-cam">
+                <span class="option__label" id="beauty-label-cam">Beauty</span>
+                <div class="chips" data-beauty-chips></div>
+              </div>
               <div class="option" role="group" aria-labelledby="timer-label">
                 <span class="option__label" id="timer-label">Timer</span>
                 <div class="chips">
@@ -221,6 +225,10 @@
           <div class="panel" data-review-panel hidden>
             <div class="controls" data-retake-bar hidden>
               <button class="btn btn--ghost" type="button" data-retake>Retake photo</button>
+            </div>
+            <div class="card" role="group" aria-labelledby="beauty-label-edit">
+              <h2 class="card__title" id="beauty-label-edit">Beauty <span class="card__hint">smooth, even, glowing skin</span></h2>
+              <div class="chips" data-beauty-chips></div>
             </div>
             <div class="card">
               <h2 class="card__title">Filter</h2>
@@ -274,9 +282,6 @@
   </main>
 
   <footer class="foot">
-    <p>Your photos stay on your device. Nothing is uploaded or saved.</p>
-    <!-- PLACEHOLDER: your market, stall and dates -->
-    <p>Find us at Your Christmas Market · Stall 12 · Nov 28 – Dec 31</p>
-  </footer>
+    <p>Your photos stay on your device. Nothing is uploaded or saved.</p>  </footer>
 </body>
 </html>

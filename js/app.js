@@ -70,7 +70,7 @@
     theme: 0, layout: 'two',
     view: '', mode: 'camera', phase: 'shoot',
     photos: [], bursts: [], stickers: [], selected: -1, slotSel: -1,
-    filter: 'none', message: '',
+    filter: 'none', beauty: 'off', message: '',
     stream: null, facing: 'user', camToken: 0, busy: false, raf: 0, timers: [], t: 0,
     timer: 3, mirror: true, sound: false, zoom: 1,
     resultUrl: null, file: null, gifUrl: null, gifFile: null
@@ -87,6 +87,8 @@
     if ([3, 5, 10].indexOf(tm) >= 0) state.timer = tm;
     if (load('cwb-mirror') === 'false') state.mirror = false;
     if (load('cwb-sound') === 'true') state.sound = true;
+    var bt = load('cwb-beauty');
+    if (C.BEAUTY.some(function (b) { return b.id === bt; })) state.beauty = bt;
   })();
 
   var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -302,6 +304,7 @@
       live: live,
       liveIndex: nextIndex(),
       filter: state.filter,
+      beauty: state.beauty,
       stickers: state.stickers,
       message: state.message,
       t: reduceMotion.matches ? 0 : state.t,
@@ -339,9 +342,11 @@
 
   function updateLive() {
     // The preview is always mirrored for the front camera, like a mirror.
-    if (!grabInto(liveCanvas, 720, state.facing === 'user')) return null;
-    if (state.filter !== 'none') {
+    // A slightly smaller preview while beauty is on keeps the live view smooth on phones.
+    if (!grabInto(liveCanvas, state.beauty !== 'off' ? 540 : 720, state.facing === 'user')) return null;
+    if (state.filter !== 'none' || state.beauty !== 'off') {
       var img = liveCtx.getImageData(0, 0, liveCanvas.width, liveCanvas.height);
+      C.beautyData(img, C.beautyById(state.beauty));
       C.filterData(img.data, C.filterById(state.filter));
       liveCtx.putImageData(img, 0, 0);
     }
@@ -656,6 +661,35 @@
     els.filters.appendChild(b);
   });
 
+  // Beauty level: the same choice appears in the camera options and while decorating.
+  function syncBeautyChips() {
+    $$('[data-beauty]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-beauty') === state.beauty));
+    });
+  }
+
+  $$('[data-beauty-chips]').forEach(function (box) {
+    C.BEAUTY.forEach(function (lv) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = lv.name;
+      b.setAttribute('data-beauty', lv.id);
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        state.beauty = lv.id;
+        save('cwb-beauty', state.beauty);
+        syncBeautyChips();
+        if (state.view === 'studio' && state.phase === 'review') {
+          setStatus(lv.id === 'off' ? 'Beauty off.' : 'Beauty: ' + lv.name + '.');
+        }
+        draw();
+      });
+      box.appendChild(b);
+    });
+  });
+  syncBeautyChips();
+
   C.STICKERS.forEach(function (s) {
     var b = document.createElement('button');
     b.type = 'button';
@@ -878,7 +912,7 @@
     var out = document.createElement('canvas');
     out.width = W; out.height = H;
     C.render(out.getContext('2d'), {
-      theme: state.theme, layout: state.layout, photos: state.photos, filter: state.filter,
+      theme: state.theme, layout: state.layout, photos: state.photos, filter: state.filter, beauty: state.beauty,
       stickers: state.stickers, message: state.message, t: reduceMotion.matches ? 0 : state.t
     });
     stopCamera();
@@ -934,7 +968,7 @@
         C.render(g, {
           theme: state.theme, layout: state.layout,
           photos: state.bursts.map(function (b) { return b[f]; }),
-          filter: state.filter, stickers: state.stickers, message: state.message,
+          filter: state.filter, beauty: state.beauty, stickers: state.stickers, message: state.message,
           t: reduceMotion.matches ? 0 : idx * 0.12
         });
         g.setTransform(1, 0, 0, 1, 0, 0);
