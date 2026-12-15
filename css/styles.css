@@ -289,6 +289,40 @@ label.btn:focus-within { outline: 3px solid var(--red); outline-offset: 3px; }
 .text-input:focus { outline: 3px solid var(--red); outline-offset: 2px; }
 .text-input::placeholder { color: #a9b2b7; opacity: 1; }
 
+/* ---------- coffee corner ---------- */
+.coffee {
+  position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 20; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 10px;
+}
+/* Kept out of the way while people are taking or decorating photos. */
+body[data-current="studio"] .coffee { display: none; }
+.coffee__tab {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 12px 5px 5px; background: #fff; border: 2px solid var(--ink); border-radius: 14px;
+  box-shadow: 0 3px 0 var(--ink); font: 700 1rem/1 var(--hand); color: var(--ink);
+  transform: rotate(-2deg); transition: transform .15s;
+}
+.coffee__tab::-webkit-details-marker { display: none; }
+.coffee__tab:hover { transform: rotate(0) translateY(-2px); }
+.coffee__tab:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.coffee__tab img { display: block; width: 44px; height: 44px; border-radius: 6px; }
+.coffee__card {
+  width: min(300px, calc(100vw - 24px)); padding: 16px; background: #fff; border: 2px solid var(--ink);
+  border-radius: 16px; box-shadow: 0 4px 0 var(--ink); font-size: .9rem; line-height: 1.45; color: var(--ink);
+  max-height: calc(100dvh - 90px); overflow-y: auto;
+}
+@media (max-height: 560px) { .coffee__qr { width: 150px; height: 150px; } }
+.coffee__card p { margin: 0 0 8px; }
+.coffee__card p:last-child { margin: 0; }
+.coffee__card a { color: var(--red); font-weight: 700; }
+.coffee__qr { display: block; width: 200px; height: 200px; margin: 0 auto 10px; }
+.coffee__title { font: 700 1.3rem/1.1 var(--hand); text-align: center; }
+@media (max-width: 600px) {
+  body:not([data-current="studio"]) .foot { padding-bottom: 76px; }
+  .coffee__tab span { display: none; }
+  .coffee__tab { padding: 5px; }
+}
+
 @media (min-width: 900px) {
   .studio { flex-direction: row; align-items: flex-start; justify-content: center; gap: 32px; }
   .studio .frame { width: min(520px, calc((100dvh - 130px) * .8)); }

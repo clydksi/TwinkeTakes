@@ -179,6 +179,17 @@
 
   /* ================= router ================= */
 
+  // Coffee corner: closes on a tap outside it or on Escape.
+  var coffee = document.querySelector('.coffee');
+  if (coffee) {
+    document.addEventListener('click', function (e) {
+      if (coffee.open && !coffee.contains(e.target)) coffee.open = false;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && coffee.open) { coffee.open = false; coffee.querySelector('summary').focus(); }
+    });
+  }
+
   function route() {
     var h = location.hash.replace(/^#\/?/, '');
     var view = 'home';
@@ -195,6 +206,8 @@
     var first = !state.view;
     if (view !== 'studio') leaveStudio();
     state.view = view;
+    document.body.setAttribute('data-current', view);
+    if (coffee) coffee.open = false;
     els.views.forEach(function (v) { v.hidden = v.getAttribute('data-view') !== view; });
 
     if (h === 'camera' || h === 'upload') enterStudio(h);
