@@ -67,6 +67,14 @@
     </a>
   </header>
 
+  <!-- Where am I? Highlighted by css from body[data-current] and body[data-phase] -->
+  <ol class="steps" aria-label="Steps">
+    <li class="steps__item" data-step="frame"><span class="steps__dot">1</span><span class="steps__label">Frame</span></li>
+    <li class="steps__item" data-step="photos"><span class="steps__dot">2</span><span class="steps__label">Photos</span></li>
+    <li class="steps__item" data-step="decorate"><span class="steps__dot">3</span><span class="steps__label">Decorate</span></li>
+    <li class="steps__item" data-step="save"><span class="steps__dot">4</span><span class="steps__label">Save</span></li>
+  </ol>
+
   <main id="main">
     <!-- ============ HOME: pick a frame ============ -->
     <section class="view view--home" data-view="home" aria-labelledby="home-title">
@@ -145,7 +153,7 @@
           <span class="sr-only">4 photos</span>
         </label>
       </fieldset>
-      <a class="btn" href="#/menu" data-select>Select</a>
+      <a class="btn btn--primary btn--wide" href="#/menu" data-select>Select this frame <span aria-hidden="true">→</span></a>
     </section>
 
     <!-- ============ MENU ============ -->
@@ -156,9 +164,27 @@
         </svg>
         <span class="sr-only" data-title-text>Snowy Night</span>
       </h1>
-      <div class="stack">
-        <a class="btn btn--big" href="#/camera">Take photos</a>
-        <a class="btn btn--big" href="#/upload">Upload photos</a>
+      <p class="lead">How would you like to add your photos?</p>
+      <div class="choices">
+        <a class="choice" href="#/camera">
+          <svg class="choice__icon" viewBox="0 0 64 64" aria-hidden="true" style="filter:url(#sketch)">
+            <path d="M8 22 h12 l5 -7 h14 l5 7 h12 v30 h-48 Z" fill="#fff" stroke="#3b4a52" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="32" cy="36" r="10" fill="#a9cbe6" stroke="#3b4a52" stroke-width="3"/>
+            <circle cx="49" cy="28" r="2.5" fill="#c8423a"/>
+          </svg>
+          <span class="choice__title">Take photos</span>
+          <span class="choice__sub">Use your camera with a countdown</span>
+        </a>
+        <a class="choice" href="#/upload">
+          <svg class="choice__icon" viewBox="0 0 64 64" aria-hidden="true" style="filter:url(#sketch)">
+            <rect x="14" y="10" width="38" height="42" rx="3" fill="#fde3cf" stroke="#3b4a52" stroke-width="3" transform="rotate(8 33 31)"/>
+            <rect x="10" y="14" width="38" height="42" rx="3" fill="#fff" stroke="#3b4a52" stroke-width="3"/>
+            <path d="M15 48 l9 -11 l7 8 l5 -5 l8 8" fill="none" stroke="#2f7a55" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="37" cy="25" r="4" fill="#e7c25a" stroke="#3b4a52" stroke-width="2"/>
+          </svg>
+          <span class="choice__title">Upload photos</span>
+          <span class="choice__sub">Pick pictures from your gallery</span>
+        </a>
       </div>
       <p class="note" data-inapp hidden>
         This app's built-in browser can't open the camera. Tap <strong>⋯</strong> and choose <strong>Open in browser</strong>, or use <em>Upload photos</em>.
@@ -183,7 +209,7 @@
           <!-- camera -->
           <div class="panel" data-shoot-panel>
             <div class="controls">
-              <button class="btn" type="button" data-capture>Capture</button>
+              <button class="btn btn--primary btn--wide" type="button" data-capture><span aria-hidden="true">📸</span> Capture</button>
               <button class="icon-btn icon-btn--lg" type="button" data-flip aria-label="Switch camera" hidden>&#8635;</button>
             </div>
             <div class="card">
@@ -213,7 +239,7 @@
           <!-- upload -->
           <div class="panel" data-upload-panel hidden>
             <div class="controls">
-              <label class="btn">
+              <label class="btn btn--primary btn--wide">
                 <span data-upload-label>Upload photo</span>
                 <input class="sr-only" type="file" accept="image/*" multiple data-file>
               </label>
@@ -249,7 +275,7 @@
               <input class="text-input" id="strip-message" type="text" maxlength="28" placeholder="Merry Christmas!" autocomplete="off" data-message>
             </div>
             <div class="controls">
-              <button class="btn" type="button" data-done>Done</button>
+              <button class="btn btn--primary btn--wide" type="button" data-done>Done <span aria-hidden="true">✨</span></button>
             </div>
           </div>
 
@@ -260,10 +286,12 @@
 
     <!-- ============ RESULT ============ -->
     <section class="view view--result" data-view="result" aria-labelledby="result-title" hidden>
-      <h1 id="result-title" class="sr-only">Your photo strip</h1>
-      <img class="result__img" data-result-img alt="Your Christmas photo strip" width="1080" height="1350">
+      <h1 id="result-title" class="result__title">Your strip is ready! <span aria-hidden="true">🎄</span></h1>
+      <div class="result__photo">
+        <img class="result__img" data-result-img alt="Your Christmas photo strip" width="1080" height="1350">
+      </div>
       <div class="controls controls--wrap">
-        <a class="btn" data-download download="twinkletakes.jpg" href="#">Download</a>
+        <a class="btn btn--primary" data-download download="twinkletakes.jpg" href="#">Download</a>
         <button class="btn" type="button" data-share hidden>Share</button>
       </div>
       <div class="controls controls--wrap">
@@ -282,7 +310,7 @@
   </main>
 
   <footer class="foot">
-    <p>Your photos stay on your device. Nothing is uploaded or saved.</p>
+    <p><span aria-hidden="true">🔒</span> Your photos stay on your device. Nothing is uploaded or saved.</p>
   </footer>
 
   <!-- Coffee corner: a small QR in the corner that opens a thank-you note -->

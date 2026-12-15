@@ -207,6 +207,7 @@
     if (view !== 'studio') leaveStudio();
     state.view = view;
     document.body.setAttribute('data-current', view);
+    updateSteps(view);
     if (coffee) coffee.open = false;
     els.views.forEach(function (v) { v.hidden = v.getAttribute('data-view') !== view; });
 
@@ -280,8 +281,26 @@
     els.badge.hidden = true;
   }
 
+  // Step tracker under the logo: Frame → Photos → Decorate → Save.
+  var STEP_ORDER = ['frame', 'photos', 'decorate', 'save'];
+  function updateSteps(view) {
+    var now = view === 'home' ? 'frame'
+      : view === 'menu' ? 'photos'
+      : view === 'result' ? 'save'
+      : state.phase === 'review' ? 'decorate' : 'photos';
+    var at = STEP_ORDER.indexOf(now);
+    $$('[data-step]').forEach(function (li) {
+      var i = STEP_ORDER.indexOf(li.getAttribute('data-step'));
+      li.classList.toggle('is-done', i < at);
+      li.classList.toggle('is-now', i === at);
+      if (i === at) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+  }
+
   function showPhase() {
     var shoot = state.phase === 'shoot', cam = state.mode === 'camera';
+    document.body.setAttribute('data-phase', state.phase);
+    if (state.view) updateSteps(state.view);
     els.shootPanel.hidden = !(shoot && cam);
     els.uploadPanel.hidden = !(shoot && !cam);
     els.reviewPanel.hidden = shoot;
