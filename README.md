@@ -4,7 +4,7 @@
 
 A small, hand-drawn Christmas **photo booth** that runs entirely in the visitor's browser.
 
-1. **Home**: pick a frame (Snowy Night, Gingerbread, Merry & Bright, Candy Cane, Winter Forest, Northern Lights, and the Filipino frames Parol, Simbang Gabi and Noche Buena) and a layout (1, 2, 3 or 4 photos), then tap **Select**.
+1. **Home**: pick a frame (Snowy Night, Gingerbread, Merry & Bright, Candy Cane, Winter Forest, Northern Lights, and the Filipino frames Parol, Simbang Gabi and Noche Buena) and a layout (1, 2, 3, 4 or 6 photos, including side-by-side, one big + two small, and one tall + two small), then tap **Select**.
 2. **Menu**: choose **Take photos** (camera) or **Upload photos** (from the gallery).
 3. **Studio**: press **Capture**, tap the photo, or press Space (hands-free for groups). A countdown (3, 5 or 10 seconds) takes the photos in a row. Visitors can zoom (slider or pinch), switch cameras, choose whether photos are mirrored, and turn on countdown beeps.
 4. **Decorate**: pick a beauty level (Off, Light, Medium, Strong: smooths and brightens skin, also live in the camera), a filter (B&W, Film, Glow, Winter), add stickers, including a speech bubble with your own words, a Maligayang Pasko banner, a parol, a snow globe and a bell (drag to move, pinch or +/− to resize, rotate, remove), write a short message, or tap a photo to retake just that one.

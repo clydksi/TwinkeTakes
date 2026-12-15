@@ -239,6 +239,11 @@ label.btn:focus-within { outline: 3px solid var(--red); outline-offset: 3px; }
 .layout.is-on { background: var(--ink); border-color: var(--ink); }
 .layout.is-on svg { stroke: #fff; fill: rgba(255, 255, 255, .25); }
 .layout:focus-within { outline: 3px solid var(--red); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .layouts { flex-wrap: wrap; justify-content: center; max-width: 250px; }
+  .layouts__legend { float: none; width: 100%; margin: 0 0 2px; text-align: center; }
+  .layout { width: 52px; height: 52px; }
+}
 
 /* ---------- Menu ---------- */
 .title { margin: 18px 0 4px; width: min(600px, 92vw); }

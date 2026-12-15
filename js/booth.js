@@ -23,6 +23,24 @@
     four: { slots: [
       { x: 80, y: 150, w: 440, h: 520 }, { x: 560, y: 150, w: 440, h: 520 },
       { x: 80, y: 710, w: 440, h: 520 }, { x: 560, y: 710, w: 440, h: 520 }
+    ] },
+    // two tall photos side by side
+    duo: { slots: [{ x: 80, y: 150, w: 440, h: 1080 }, { x: 560, y: 150, w: 440, h: 1080 }] },
+    // one big photo on top, two small below
+    feature: { slots: [
+      { x: 80, y: 150, w: 920, h: 620 },
+      { x: 80, y: 810, w: 440, h: 420 }, { x: 560, y: 810, w: 440, h: 420 }
+    ] },
+    // one tall photo on the left, two stacked on the right
+    side: { slots: [
+      { x: 80, y: 150, w: 500, h: 1080 },
+      { x: 620, y: 150, w: 380, h: 520 }, { x: 620, y: 710, w: 380, h: 520 }
+    ] },
+    // a 2 × 3 grid
+    six: { slots: [
+      { x: 80, y: 150, w: 440, h: 336 }, { x: 560, y: 150, w: 440, h: 336 },
+      { x: 80, y: 522, w: 440, h: 336 }, { x: 560, y: 522, w: 440, h: 336 },
+      { x: 80, y: 894, w: 440, h: 336 }, { x: 560, y: 894, w: 440, h: 336 }
     ] }
   };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -263,7 +281,7 @@
   function sample(ctx, r, i, rnd, th) {
     ctx.fillStyle = th.empty;
     ctx.fillRect(r.x, r.y, r.w, r.h);
-    var s = r.h / 520, cx = r.x + r.w * (i ? 0.6 : 0.42), hy = r.y + r.h * 0.55;
+    var s = Math.min(r.h / 520, r.w / 440), cx = r.x + r.w * (i ? 0.6 : 0.42), hy = r.y + r.h - 234 * s; // sit the face on its body, even in tall slots
     sketch(ctx, domePts(cx, r.y + r.h + 12, 200 * s, 150 * s), { fill: i ? '#2f7a55' : '#c8423a', rnd: rnd, lw: 5 });
     if (i === 1) {
       [-1, 1].forEach(function (d) {
