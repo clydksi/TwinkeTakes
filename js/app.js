@@ -1,5 +1,5 @@
 /*
- * Christmas Wonderland Booth: the app.
+ * TwinkleTakes: the app.
  * Home (frame + layout) → Menu (take or upload) → Studio (shoot, then decorate) → Result (download).
  * Everything happens on the visitor's device: no photo is uploaded or stored.
  */

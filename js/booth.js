@@ -1,5 +1,5 @@
 /*
- * Christmas Wonderland Booth
+ * TwinkleTakes
  * Home (pick a frame) → Menu (take or upload) → Studio (2 photos) → Result (download).
  * Everything happens on the visitor's device: no photo is uploaded or stored.
  */
@@ -8,8 +8,8 @@
 
   /* PLACEHOLDER: the small line printed on every strip */
   var CONFIG = {
-    credit: 'Christmas Wonderland · ' + new Date().toLocaleDateString('en', { month: 'short', year: 'numeric' }),
-    fileName: 'christmas-wonderland'
+    credit: 'TwinkleTakes · ' + new Date().toLocaleDateString('en', { month: 'short', year: 'numeric' }),
+    fileName: 'twinkletakes'
   };
 
   var W = 1080, H = 1350;

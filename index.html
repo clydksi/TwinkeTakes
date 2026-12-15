@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <!-- PLACEHOLDER: adjust the title and description to your booth -->
-  <title>Christmas Wonderland Booth | Free Christmas Photo Booth</title>
-  <meta name="description" content="Take a Christmas photo strip with your phone camera. Pick a frame, strike a pose and download it. Your photos never leave your device.">
+  <title>TwinkleTakes | Capture a Little Christmas Magic</title>
+  <meta name="description" content="TwinkleTakes is a free Christmas photo booth in your browser. Pick a frame, strike a pose, add stickers and take home a little Christmas magic. Your photos never leave your device.">
+  <meta name="application-name" content="TwinkleTakes">
+  <meta name="apple-mobile-web-app-title" content="TwinkleTakes">
   <meta name="theme-color" content="#F4F2EE">
   <meta name="color-scheme" content="light">
 
@@ -13,8 +14,9 @@
   <!-- <link rel="canonical" href="https://www.example.com/"> -->
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Christmas Wonderland Booth">
-  <meta property="og:description" content="Pick a Christmas frame, snap two photos and take your strip home.">
+  <meta property="og:site_name" content="TwinkleTakes">
+  <meta property="og:title" content="TwinkleTakes | Capture a Little Christmas Magic">
+  <meta property="og:description" content="Pick a Christmas frame, snap your photos, add stickers and take your strip home.">
   <meta name="twitter:card" content="summary_large_image">
   <!-- PLACEHOLDER: add a 1200x630 image at assets/og-image.jpg and your domain, then uncomment -->
   <!-- <meta property="og:image" content="https://www.example.com/assets/og-image.jpg"> -->
@@ -58,17 +60,17 @@
   <canvas id="snow" aria-hidden="true"></canvas>
 
   <header class="logo">
-    <a href="#/" class="logo__link" aria-label="Christmas Wonderland Booth, home">
+    <a href="#/" class="logo__link" aria-label="TwinkleTakes, home">
       <svg class="logo__mark" aria-hidden="true" style="filter:url(#sketch)"><use href="#snowman"/></svg>
-      <!-- PLACEHOLDER: your booth name -->
-      <span class="logo__name">Christmas Wonderland Booth</span>
+      <span class="logo__name">TwinkleTakes</span>
+      <span class="logo__tagline">Capture a Little Christmas Magic</span>
     </a>
   </header>
 
   <main id="main">
     <!-- ============ HOME: pick a frame ============ -->
     <section class="view view--home" data-view="home" aria-labelledby="home-title">
-      <h1 id="home-title" class="sr-only">Christmas Wonderland Booth: choose your photo frame</h1>
+      <h1 id="home-title" class="sr-only">TwinkleTakes: capture a little Christmas magic. Choose your photo frame.</h1>
 
       <div class="stage" data-stage>
         <svg class="booth" viewBox="0 0 520 480" role="img" aria-labelledby="booth-label">
@@ -253,12 +255,12 @@
       <h1 id="result-title" class="sr-only">Your photo strip</h1>
       <img class="result__img" data-result-img alt="Your Christmas photo strip" width="1080" height="1350">
       <div class="controls controls--wrap">
-        <a class="btn" data-download download="christmas-wonderland.jpg" href="#">Download</a>
+        <a class="btn" data-download download="twinkletakes.jpg" href="#">Download</a>
         <button class="btn" type="button" data-share hidden>Share</button>
       </div>
       <div class="controls controls--wrap">
         <button class="btn btn--ghost" type="button" data-gif hidden>Make a GIF</button>
-        <a class="btn" data-gif-download hidden download="christmas-wonderland.gif" href="#">Download GIF</a>
+        <a class="btn" data-gif-download hidden download="twinkletakes.gif" href="#">Download GIF</a>
         <button class="btn" type="button" data-gif-share hidden>Share GIF</button>
       </div>
       <p class="hint" data-gif-status aria-live="polite"></p>

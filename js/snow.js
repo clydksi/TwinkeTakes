@@ -1,5 +1,5 @@
 /*
- * Christmas Wonderland: snowfall
+ * TwinkleTakes: snowfall
  * One canvas, a modest number of flakes, paused when the tab is hidden,
  * and switched off completely for visitors who prefer reduced motion.
  */

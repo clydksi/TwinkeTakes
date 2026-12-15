@@ -1,5 +1,5 @@
 /*
- * Christmas Wonderland Booth: a tiny animated-GIF encoder.
+ * TwinkleTakes: a tiny animated-GIF encoder.
  * Fixed 252-colour palette with ordered dithering, standard LZW compression.
  * Runs on the visitor's device; nothing is uploaded.
  */

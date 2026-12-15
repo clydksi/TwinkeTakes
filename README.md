@@ -1,4 +1,6 @@
-# Christmas Wonderland Booth
+# TwinkleTakes
+
+*Capture a Little Christmas Magic.*
 
 A small, hand-drawn Christmas **photo booth** that runs entirely in the visitor's browser.
 
@@ -25,10 +27,8 @@ Search the project for `PLACEHOLDER` to find every spot.
 
 | What | Where |
 | --- | --- |
-| Booth name (logo) | `index.html`: `.logo__name` |
 | Market, stall and dates | `index.html`: footer |
 | Text printed on every strip | `js/booth.js`: `CONFIG` at the top |
-| Title and description | `index.html` `<head>` |
 | Domain, canonical URL, share image | `index.html` `<head>`, plus `robots.txt` and `sitemap.xml` |
 | Share preview image | Add `assets/og-image.jpg` (1200×630), then uncomment the `og:image` tags |
 
@@ -61,7 +61,7 @@ Any static host works and gives you HTTPS, which the camera needs:
 ## Licensing
 
 - The **Gaegu** font comes from Google Fonts under the SIL Open Font License.
-- The **code** is MIT-licensed (see `LICENSE`). The booth's name, logo and content belong to their owner and are **not** covered by the MIT license.
+- The **code** is MIT-licensed (see `LICENSE`). The **TwinkleTakes** name, logo and content belong to their owner and are **not** covered by the MIT license.
 
 ## Accessibility
 

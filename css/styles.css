@@ -1,5 +1,5 @@
 /* =========================================================
-   Christmas Wonderland Booth
+   TwinkleTakes: Capture a Little Christmas Magic
    A small, hand-drawn photobooth: home → menu → studio → result
    ========================================================= */
 
@@ -72,7 +72,9 @@ a { color: inherit; }
   text-decoration: none;
 }
 .logo__mark { width: 54px; height: 54px; }
-.logo__name { font-size: .72rem; color: var(--ink-soft); letter-spacing: .02em; }
+.logo__name { margin-top: 2px; font: 700 1.45rem/1 var(--hand); color: var(--ink); letter-spacing: .02em; }
+.logo__name::after { content: ' ✦'; color: var(--gold); font-size: .8em; }
+.logo__tagline { margin-top: 2px; font: italic .8rem/1.2 var(--serif); color: var(--ink-soft); }
 
 /* ---------- Views ---------- */
 main { position: relative; z-index: 1; flex: 1; }
