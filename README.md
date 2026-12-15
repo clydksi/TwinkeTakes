@@ -48,6 +48,7 @@ Layouts live in `LAYOUTS` at the top of `js/booth.js`. Every layout uses the sam
 - The camera starts only on the **Take photos** page. It stops after the second photo, when the visitor leaves the page or switches tabs.
 - Photos are composed on a `<canvas>` and saved as a JPEG on the device. Nothing is uploaded.
 - On iPhone, **Share → Save Image** puts the strip straight into Photos. The page shows this hint on iOS.
+- **Vercel Web Analytics** counts anonymous page visits (no cookies). It never sees photos. It works only when the site is deployed on Vercel with Analytics turned on in the project; locally the script is simply missing, which is harmless.
 - The Instagram, Facebook and TikTok in-app browsers often block the camera, so the menu shows a hint to open the page in the normal browser. At the booth, use a **QR code** sign: QR codes open the phone's normal browser.
 
 ## Hosting (free options)
